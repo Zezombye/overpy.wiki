@@ -10,6 +10,15 @@ Syntax-wise, the following has been changed from Python:
 Behavior-wise, knowledge of the workshop is helpful to know what is possible and what isn't. Here are some of the things that change from Python:
 
 - String concatenation is not done using the "+" operator, but using the `format` function.
+
+- Declaration of nested arrays do not work as expected, and instead generate a flat array. That means `[1,[2,3],4]` actually generates `[1,2,3,4]`. To generate a nested array, you must specify each member separately:
+
+```
+A = [1,null,4]
+A[1] = [2,3]
+#A = [1,[2,3],4]
+```
+
 - The `range()` function is only usable in a for loop, and its behavior changes a little from Python. For example, take the following code:
 
 ```
@@ -20,5 +29,3 @@ for A in range(len(A)):
 ```
 
 B will be [0,1,2] in Python, however in the workshop the for loop won't even run. (though you shouldn't do this kind of code in the first place)
-
-- Declaration of nested arrays do not work as expected, and instead generate a flat array. That means `[1,[2,3],4]` actually generates `[1,2,3,4]`. 
