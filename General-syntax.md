@@ -29,3 +29,9 @@ for A in range(len(A)):
 ```
 
 B will be [0,1,2] in Python, however in the workshop the for loop won't even run. (though you shouldn't do this kind of code in the first place)
+
+Other than that, the syntax is pretty much the same as python:
+
+- Comments start with "#"; multi-line comments are multi-line strings """comment""".
+- Blocks are delimited by indentation. OverPy solves the tabs vs spaces problem by hardcoding tabs as 4 spaces.
+- Preprocessing directives start with "#!".
