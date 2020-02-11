@@ -35,3 +35,5 @@ Other than that, the syntax is pretty much the same as python:
 - Comments start with "#"; multi-line comments are multi-line strings """comment""".
 - Blocks are delimited by indentation. OverPy solves the tabs vs spaces problem by hardcoding tabs as 4 spaces.
 - Preprocessing directives start with "#!".
+
+As explaining the whole syntax would be too verbose, it is recommended that you decompile one of your existing gamemodes, to get a feel of how the language is structured.
