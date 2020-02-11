@@ -7,3 +7,18 @@ Syntax-wise, the following has been changed from Python:
 - The modulo operator has higher precedence than the multiplication/division operator.
 - The "do: ... while x" loop has been added.
 
+Behavior-wise, knowledge of the workshop is helpful to know what is possible and what isn't. Here are some of the things that change from Python:
+
+- String concatenation is not done using the "+" operator, but using the `format` function.
+- The `range()` function is only usable in a for loop, and its behavior changes a little from Python. For example, take the following code:
+
+```
+A = [10,20,30]
+B = []
+for A in range(len(A)):
+    B.append(A)
+```
+
+B will be [0,1,2] in Python, however in the workshop the for loop won't even run. (though you shouldn't do this kind of code in the first place)
+
+- Declaration of nested arrays do not work as expected, and instead generate a flat array. That means `[1,[2,3],4]` actually generates `[1,2,3,4]`. 
