@@ -12,7 +12,7 @@ Behavior-wise, knowledge of the workshop is helpful to know what is possible and
 - The modulo operator has higher precedence than the multiplication/division operator.
 - Declaration of nested arrays do not work as expected, and instead generate a flat array. That means `[1,[2,3],4]` actually generates `[1,2,3,4]`. To generate a nested array, you must specify each member separately:
 
-```
+```python
 A = [1,null,4]
 A[1] = [2,3]
 #A = [1,[2,3],4]
