@@ -11,32 +11,32 @@ Below are the functions that have a special syntax. The angled brackets `< >` in
 
 # Math and Boolean operators
 
-`And(<op1>, <op2>)` -> `<op1> and <op2>`
-`Or(<op1>, <op2>)` -> `<op1> or <op2>`
-`Not(<op1>)` -> `not <op1>`
-`Compare(<op1>, <operator>, <op2>)` -> `<op1> <operator> <op2>`
+`And(<op1>, <op2>)` -> `<op1> and <op2>`  
+`Or(<op1>, <op2>)` -> `<op1> or <op2>`  
+`Not(<op1>)` -> `not <op1>`  
+`Compare(<op1>, <operator>, <op2>)` -> `<op1> <operator> <op2>`  
 
-`Add(<op1>, <op2>)` -> `<op1> + <op2>`
-`Subtract(<op1>, <op2>)` -> `<op1> - <op2>`
-`Multiply(<op1>, <op2>)` -> `<op1> * <op2>`
-`Divide(<op1>, <op2>)` -> `<op1> / <op2>`
+`Add(<op1>, <op2>)` -> `<op1> + <op2>`  
+`Subtract(<op1>, <op2>)` -> `<op1> - <op2>`  
+`Multiply(<op1>, <op2>)` -> `<op1> * <op2>`  
+`Divide(<op1>, <op2>)` -> `<op1> / <op2>`  
 Note: the modulo operator has a higher precedence than the division or multiplication operator.
-`Modulo(<op1>, <op2>)` -> `<op1> % <op2>`
+`Modulo(<op1>, <op2>)` -> `<op1> % <op2>`  
 
 # Variable assignment and modification
 
-`Set Global Variable(<variable>, <value>)` -> `<variable> = <value>`
-Note: `<variable>++` can be used if `<value>` is 1.
-`Modify Global Variable(<variable>, Add, <value>)` -> `<variable> += <value>`
-`Modify Global Variable(<variable>, Append To Array, <value>)` -> `<variable>.append(<value>)`
-`Modify Global Variable(<variable>, Divide, <value>)` -> `<variable> /= <value>`
-`Modify Global Variable(<variable>, Max, <value>)` -> `<variable> max= <value>`
-`Modify Global Variable(<variable>, Min, <value>)` -> `<variable> min= <value>`
-`Modify Global Variable(<variable>, Modulo, <value>)` -> `<variable> %= <value>`
-`Modify Global Variable(<variable>, Raise To Power, <value>)` -> `<variable> **= <value>`
-`Modify Global Variable(<variable>, Remove From Array By Index, <value>)` -> `del <variable>[<value>]`
-Note: unlike Python, this removes all occurrences of the value in the specified array.
-`Modify Global Variable(<variable>, Remove From Array By Value, <value>)` -> `<variable>.remove(<value>)`
-Note: `<variable>--` can be used if `<value>` is 1.
-`Modify Global Variable(<variable>, Subtract, <value>)` -> `<variable> -= <value>`
+`Set Global Variable(<variable>, <value>)` -> `<variable> = <value>`  
+Note: `<variable>++` can be used if `<value>` is 1.  
+`Modify Global Variable(<variable>, Add, <value>)` -> `<variable> += <value>`  
+`Modify Global Variable(<variable>, Append To Array, <value>)` -> `<variable>.append(<value>)`  
+`Modify Global Variable(<variable>, Divide, <value>)` -> `<variable> /= <value>`  
+`Modify Global Variable(<variable>, Max, <value>)` -> `<variable> max= <value>`  
+`Modify Global Variable(<variable>, Min, <value>)` -> `<variable> min= <value>`  
+`Modify Global Variable(<variable>, Modulo, <value>)` -> `<variable> %= <value>`  
+`Modify Global Variable(<variable>, Raise To Power, <value>)` -> `<variable> **= <value>`  
+`Modify Global Variable(<variable>, Remove From Array By Index, <value>)` -> `del <variable>[<value>]`  
+Note: unlike Python, this removes all occurrences of the value in the specified array.  
+`Modify Global Variable(<variable>, Remove From Array By Value, <value>)` -> `<variable>.remove(<value>)`  
+Note: `<variable>--` can be used if `<value>` is 1.  
+`Modify Global Variable(<variable>, Subtract, <value>)` -> `<variable> -= <value>`  
 
