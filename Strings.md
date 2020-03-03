@@ -14,7 +14,7 @@ String modifiers are placed just before the string, such as `w"fullwidth string"
 
 # Strings in workshop
 
-Custom strings in workshop are limited to 128 bytes (with UTF-8 encoding). OverPy automatically splits a string if it is more than 128 bytes.
+Custom strings in workshop are limited to 128 bytes (with UTF-8 encoding). OverPy automatically splits a string if it is more than 128 bytes. Note, however, that HUD Texts can only display a maximum of 512 bytes per string.
 
 Strings are also limited to 3 placeholders. OverPy automatically splits the string so that each placeholder is resolved. Therefore, you can use more than 3 different placeholders in one string.
 
