@@ -1,3 +1,5 @@
+
+***
 Most function names in OverPy follow these rules:
 
 - The function name is camelCased: `Create Effect` -> `createEffect`.
@@ -41,3 +43,7 @@ Note: unlike Python, this removes all occurrences of the value in the specified 
 Note: `<variable>--` can be used if `<value>` is 1.  
 `Modify Global Variable(<variable>, Subtract, <value>)` -> `<variable> -= <value>`  
 
+
+***
+
+***
