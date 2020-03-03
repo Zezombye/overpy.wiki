@@ -13,7 +13,7 @@ Below are the functions that have a special syntax. The italic words indicate ar
 # Math and Boolean operators
 Workshop function | OverPy representation
 ----------------- | ---------------
-<code>And(<i><span class="pl-c1">op1</span></i>, <i><span class="pl-c1">op2</span></i>)</code> | <code><i><span class="pl-c1">op1</span></i> and <i><span class="pl-c1">op2</span></i></code>
+<code>And(<i><span style='color:"#005cc5";'>op1</span></i>, <i><span class="pl-c1">op2</span></i>)</code> | <code><i><span class="pl-c1">op1</span></i> and <i><span class="pl-c1">op2</span></i></code>
 <code>Or(<i><span class="pl-c1">op1</span></i>, <i><span class="pl-c1">op2</span></i>)</code> | <code><i><span class="pl-c1">op1</span></i> or <i><span class="pl-c1">op2</span></i></code>
 <code>Not(<i><span class="pl-c1">op1</span></i>)</code> | <code>not <i><span class="pl-c1">op1</span></i></code>
 <code>Compare(<i><span class="pl-c1">op1</span></i>, <i><span class="pl-c1">operator</span></i>, <i><span class="pl-c1">op2</span></i>)</code> | <code><i><span class="pl-c1">op1</span></i> <i><span class="pl-c1">operator</span></i> <i><span class="pl-c1">op2</span></i></code>
