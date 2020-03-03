@@ -10,18 +10,19 @@ It is advised to rely on the VS Code autocompletion. If you cannot find a functi
 Below are the functions that have a special syntax. The angled brackets `< >` indicate arguments; these should be replaced by the appropriate arguments.
 
 # Math and Boolean operators
+Workshop function | OverPy function
+----------------- | ---------------
+`And(<op1>, <op2>)` | `<op1> and <op2>`  
+`Or(<op1>, <op2>)` | `<op1> or <op2>`  
+`Not(<op1>)` | `not <op1>`  
+`Compare(<op1>, <operator>, <op2>)` | `<op1> <operator> <op2>`  
 
-`And(<op1>, <op2>)` -> `<op1> and <op2>`  
-`Or(<op1>, <op2>)` -> `<op1> or <op2>`  
-`Not(<op1>)` -> `not <op1>`  
-`Compare(<op1>, <operator>, <op2>)` -> `<op1> <operator> <op2>`  
-
-`Add(<op1>, <op2>)` -> `<op1> + <op2>`  
-`Subtract(<op1>, <op2>)` -> `<op1> - <op2>`  
-`Multiply(<op1>, <op2>)` -> `<op1> * <op2>`  
-`Divide(<op1>, <op2>)` -> `<op1> / <op2>`  
+`Add(<op1>, <op2>)` | `<op1> + <op2>`  
+`Subtract(<op1>, <op2>)` | `<op1> - <op2>`  
+`Multiply(<op1>, <op2>)` | `<op1> * <op2>`  
+`Divide(<op1>, <op2>)` | `<op1> / <op2>`  
+`Modulo(<op1>, <op2>)` | `<op1> % <op2>` ^(1)  
 Note: the modulo operator has a higher precedence than the division or multiplication operator.
-`Modulo(<op1>, <op2>)` -> `<op1> % <op2>`  
 
 # Variable assignment and modification
 
