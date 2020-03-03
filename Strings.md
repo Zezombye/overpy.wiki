@@ -1,4 +1,4 @@
-Strings are written like in Python: `"string"`.
+Strings are written like in Python: `"string \"with quotes\""`.
 
 To concatenate strings, the `.format()` function must be used with `{}` or `{number}` placeholders, such as `"You have {} money and {} damage %".format(eventPlayer.money, eventPlayer.damagePercent)`.
 
