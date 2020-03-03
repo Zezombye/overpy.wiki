@@ -35,7 +35,7 @@ Other than that, the syntax is pretty much the same as python:
 - Blocks are delimited by indentation. OverPy solves the tabs vs spaces problem by hardcoding tabs as 4 spaces.
 - Preprocessing directives and compiler options start with `#!`.
 
-Some keywords have been added to better suit the workshop. Declaring global variables is done by the `globalvar̀  keyword, such as:
+Some keywords have been added to better suit the workshop. Declaring global variables is done by the `globalvar`  keyword, such as:
 
 ```
 globalvar myVar 100

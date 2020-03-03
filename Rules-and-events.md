@@ -6,9 +6,9 @@ Rule-specific data is also in annotations. They can be in any order, though note
 
 The different annotations are:
 
-- `@Event`: specifies the event type, such as `global` or `eachPlayer`.
-- `@Team all`: the team targeted by this rule (can be omitted). Valid values are: all, 1, 2
-- `@Slot 11`: the slots targeted by this rule (can be omitted). Valid values are 0-11.
+- `@Event global`: specifies the event type, such as `global` or `eachPlayer`.
+- `@Team all`: the team targeted by this rule (can be omitted). Valid values are: `all`, `1`, `2`
+- `@Slot 11`: the slots targeted by this rule (can be omitted). Valid values are `0`-`11`.
 - `@Hero widowmaker`: the hero targeted by this rule (can be omitted).
 - `@SuppressWarnings w_unsuitable_event`: suppresses a warning for this rule (instead of globally).
 - `@Disabled`: generates the rule as disabled.
@@ -17,7 +17,7 @@ The different annotations are:
 
 The special "subroutine" event type is represented with python's function syntax. As such, a rule with a subroutine "mySub" would be:
 
-``̀
+```python
 @Rule "rule_name"
 def mySub():
     A = 2
@@ -35,7 +35,7 @@ A rule condition is represented by an `if` statement. An `if` statement is inter
 
 For example, in the following rule:
 
-```
+```python
 @Rule "rule1"
 @Event global
 if A == 2:
@@ -45,13 +45,13 @@ if A == 2:
 
 The first `if` is interpreted as a rule condition, while the second `if` is interpreted as a normal condition (and compiled as actions).
 
-Multiple conditions are represented by the `and` operator in a rule condition:
+Multiple conditions are represented by the `and` operator in a rule condition, as long as the `and` operator is not within parentheses:
 
-```
+```python
 @Rule "rule2"
 @Event global
-if A == 2 and B == 3:
+if A == 2 and (B == 3 and C == 4):
     C = 4
 ```
 
-This will generate a rule with separate rule conditions `A == 2` and `B == 3`.
+This will generate a rule with 2 separate rule conditions `A == 2` and `B == 3 and C == 4`.
