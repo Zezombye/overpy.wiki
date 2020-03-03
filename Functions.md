@@ -18,7 +18,6 @@ Workshop function | OverPy function
 `Or(<op1>, <op2>)` | `<op1> or <op2>`  
 `Not(<op1>)` | `not <op1>`  
 `Compare(<op1>, <operator>, <op2>)` | `<op1> <operator> <op2>`  
-
 `Add(<op1>, <op2>)` | `<op1> + <op2>`  
 `Subtract(<op1>, <op2>)` | `<op1> - <op2>`  
 `Multiply(<op1>, <op2>)` | `<op1> * <op2>`  
