@@ -35,4 +35,14 @@ Other than that, the syntax is pretty much the same as python:
 - Blocks are delimited by indentation. OverPy solves the tabs vs spaces problem by hardcoding tabs as 4 spaces.
 - Preprocessing directives and compiler options start with `#!`.
 
+Some keywords have been added to better suit the workshop. Declaring global variables is done by the `globalvar̀  keyword, such as:
+
+```
+globalvar myVar 100
+```
+
+This will declare a global variable with name `myVar` and index of 100. The index can be omitted; if omitted, OverPy will automatically assign a free index. Default variable names (A-Z, AA-DX) don't need to be declared.
+
+Declaring player variables and subroutines is done in a similar way with the `playervar` and `subroutine` keywords. Note that these instructions must be placed before any rule.
+
 As explaining the whole syntax would be too verbose, it is recommended that you decompile one of your existing gamemodes, to get a feel of how the language is structured.
