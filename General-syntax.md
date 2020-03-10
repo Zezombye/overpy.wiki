@@ -45,4 +45,6 @@ This will declare a global variable with name `myVar` and index of 100. The inde
 
 Declaring player variables and subroutines is done in a similar way with the `playervar` and `subroutine` keywords. Note that these instructions must be placed before any rule.
 
+Declaring lobby settings is done by the `settings` keyword, which must be followed by an object. It is recommended to edit the settings within Overwatch, then decompile it, to get the necessary syntax.
+
 As explaining the whole syntax would be too verbose, it is recommended that you decompile one of your existing gamemodes, to get a feel of how the language is structured.

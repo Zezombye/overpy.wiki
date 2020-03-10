@@ -104,7 +104,7 @@ Workshop function | OverPy representation
 <code>Loop</code> |<code>while true</code> <a href="#note-ctrl-3" id="noteref-ctrl-3"><sup>3</sup></a><br>*or*<br><code>continue</code> <a href="#note-ctrl-4" id="noteref-ctrl-4"><sup>4</sup></a>
 <code>Loop If(<i>condition</i>)</code> | <code>while <i>condition</i></code> <a href="#note-ctrl-3"><sup>3</sup></a><br>*or*<br><code>if <i>condition</i>:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;continue</code> <a href="#note-ctrl-4"><sup>4</sup></a>
 <code>Loop If Condition Is False</code> | <code>while not RULE_CONDITION</code> <a href="#note-ctrl-3"><sup>3</sup></a><br>*or*<br><code>if not RULE_CONDITION:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;continue</code> <a href="#note-ctrl-4"><sup>4</sup></a>
-<code>Loop If Condition Is True</code> | <code>while RULE_CONDITION</code> <a href="#note-ctrl-3"><sup>3</sup></a><br>*or*<br><code>if RULE_CONDITION:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return</code> <a href="#note-ctrl-4"><sup>4</sup></a>
+<code>Loop If Condition Is True</code> | <code>while RULE_CONDITION</code> <a href="#note-ctrl-3"><sup>3</sup></a><br>*or*<br><code>if RULE_CONDITION:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return</code>
 <code>While(<i>condition</i>)</code> | <code>while <i>condition</i>:</code> <a href="#note-ctrl-2"><sup>2</sup></a>
 
 
