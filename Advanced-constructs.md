@@ -1,6 +1,6 @@
 # Inline if/else
 
-You can use Python's inline if/else construct:
+You can use Python's inline if/else construct: 
 
 ```python
 A = 3 if B == 4 else 5
