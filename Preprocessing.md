@@ -1,6 +1,6 @@
 Preprocessing is an important part of OverPy and allows extending its power way beyond the limitations of the workshop.
 
-# Normal macros
+# Normal macros 
 
 Normal macros are declared with the `#!define` directive:
 
