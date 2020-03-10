@@ -1,4 +1,4 @@
-Most function names in OverPy follow these rules:
+Most function names in OverPy follow these rules: 
 
 1. The function name is camelCased: `Create Effect` -> `createEffect`.
 2. Functions that take a player, or player array, as the first argument are member functions:<br> `Teleport(Event Player, Vector(1,2,3))` -> `eventPlayer.teleport(vect(1,2,3))`.<br>Exceptions are `kill()`, `heal()` and `damage()`.
