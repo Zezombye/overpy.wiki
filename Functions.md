@@ -155,4 +155,4 @@ Workshop function | OverPy representation
 Workshop function | OverPy representation
 ----------------- | ---------------
 <code>Call Subroutine(<i>subroutine</i>)</code> | <code><i>subroutine</i>()</code>
-<code>Start Rule(<i>subroutine</i>, <i>behavior</i>)</code> | <code>async(<i>subroutine</i>(), <i>behavior</i>)</code>
+<code>Start Rule(<i>subroutine</i>, <i>behavior</i>)</code> | <code>async(<i>subroutine</i>, <i>behavior</i>)</code>
