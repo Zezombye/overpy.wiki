@@ -69,8 +69,8 @@ Workshop function | OverPy representation
 <code>Empty Array(<i>array</i>, <i>value</i>)</code> | <code>[]</code>
 <code>Sorted Array(<i>array</i>, <i>valueRankFunction</i>)</code> | <code>sorted(<i>array</i>, lambda <i>elem</i>: <i>valueRankFunction</i>)</code> <a href="#note-array-3" id="noteref-array-3"><sup>3</sup></a>
 <code>Filtered Array(<i>array</i>, <i>condition</i>)</code> | <code>[<i>elem</i> for <i>elem</i> in <i>array</i> if <i>condition</i>]</code> <a href="#note-array-3"><sup>3</sup></a>
-<code>Is True For All(<i>array</i>, <i>condition</i>)</code> | <code>all([<i>elem</i> for <i>elem</i> in <i>array</i> if <i>condition</i>])</code> <a href="#note-array-3"><sup>3</sup></a>
-<code>Is True For Any(<i>array</i>, <i>condition</i>)</code> | <code>any([<i>elem</i> for <i>elem</i> in <i>array</i> if <i>condition</i>])</code> <a href="#note-array-3"><sup>3</sup></a>
+<code>Is True For All(<i>array</i>, <i>condition</i>)</code> | <code>all([<i>condition</i> for <i>elem</i> in <i>array</i>])</code> <a href="#note-array-3"><sup>3</sup></a>
+<code>Is True For Any(<i>array</i>, <i>condition</i>)</code> | <code>any([<i>condition</i> for <i>elem</i> in <i>array</i>])</code> <a href="#note-array-3"><sup>3</sup></a>
 <code>Array Slice(<i>array</i>, <i>start</i>, <i>length</i>)</code> | <code><i>array</i>.slice(<i>start</i>, <i>length</i>)</code> <a href="#note-array-4" id="noteref-array-4"><sup>4</sup></a>
 <code>Array Contains(<i>array</i>, <i>value</i>)</code> | <code><i>array</i> in <i>value</i></code>
 <code>Value In Array(<i>array</i>, <i>index</i>)</code> | <code><i>array</i>[<i>index</i>]</code>
