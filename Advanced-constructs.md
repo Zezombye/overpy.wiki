@@ -1,32 +1,3 @@
-# Inline if/else
-
-You can use Python's inline if/else construct: 
-
-```python
-A = 3 if B == 4 else 5
-```
-
-This is internally resolved to:
-```python
-A = [5,3][1*not (B == 4)]
-```
-
-Note that boolean operators also short-circuit, allowing you to do Bash-like inline if/else:
-
-```python
-A = C and B or D
-#equivalent to:
-A = B if C else D
-```
-
-However, OverPy always compiles to the first form, due to the fact that boolean operators do not accept all values.
-
-This is also useful for dynamic strings:
-
-```python
-"{} {} left".format(nbEnemies, "enemies" if nbEnemies > 1 else "enemy")
-```
-
 # Switches
 
 Switches are a good way to transform an if/elif/else chain into something more optimized:
@@ -203,5 +174,3 @@ if eventPlayer.isRezzing:
 if not eventPlayer.isRezzing:
     destroyHudText(eventPlayer.progressHudText)
 ```
-
-Keep in mind that internal arrays are compiled using the `Append To Array` function, which functions like Python's `extend()`, meaning that `[[1,2],[3,4]]` will actually be `[1,2,3,4]`. For this reason, you also cannot use arrays as keys for dictionaries, or `case` values.
