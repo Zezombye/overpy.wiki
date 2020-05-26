@@ -1,1 +1,1 @@
-- (https://github.com/Zezombye/overpy/wiki/General-usage)[General Usage]
+- [General Usage](https://github.com/Zezombye/overpy/wiki/General-usage)
