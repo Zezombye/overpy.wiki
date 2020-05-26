@@ -98,17 +98,16 @@ Workshop function | OverPy representation
 <code>For Global Variable(<i>variable</i>, <i>start</i>, <i>stop</i>, <i>step</i>)</code> | <code>for <i>variable</i> in range(<i>start</i>, <i>stop</i>, <i>step</i>):</code>
 <code>For Player Variable(<i>player</i>, <i>variable</i>, <i>start</i>, <i>stop</i>, <i>step</i>)</code> | <code>for <i>player</i>.<i>variable</i> in range(<i>start</i>, <i>stop</i>, <i>step</i>):</code>
 <code>End</code> | *unindent*
-<code>Loop</code> |<code>while true</code> <a href="#note-ctrl-3" id="noteref-ctrl-3"><sup>3</sup></a><br>*or*<br><code>continue</code> <a href="#note-ctrl-4" id="noteref-ctrl-4"><sup>4</sup></a>
-<code>Loop If(<i>condition</i>)</code> | <code>while <i>condition</i></code> <a href="#note-ctrl-3"><sup>3</sup></a><br>*or*<br><code>if <i>condition</i>:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;continue</code> <a href="#note-ctrl-4"><sup>4</sup></a>
-<code>Loop If Condition Is False</code> | <code>while not RULE_CONDITION</code> <a href="#note-ctrl-3"><sup>3</sup></a><br>*or*<br><code>if not RULE_CONDITION:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;continue</code> <a href="#note-ctrl-4"><sup>4</sup></a>
-<code>Loop If Condition Is True</code> | <code>while RULE_CONDITION</code> <a href="#note-ctrl-3"><sup>3</sup></a><br>*or*<br><code>if RULE_CONDITION:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;continue</code>
+<code>Loop</code> |<code>while true</code> <a href="#note-ctrl-3" id="noteref-ctrl-3"><sup>3</sup></a><br>*or*<br><code>goto RULE_START</code> <a href="#note-ctrl-4" id="noteref-ctrl-4"><sup>4</sup></a>
+<code>Loop If(<i>condition</i>)</code> | <code>while <i>condition</i></code> <a href="#note-ctrl-3"><sup>3</sup></a><br>*or*<br><code>if <i>condition</i>:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;goto RULE_START</code> <a href="#note-ctrl-4"><sup>4</sup></a>
+<code>Loop If Condition Is False</code> | <code>while not RULE_CONDITION</code> <a href="#note-ctrl-3"><sup>3</sup></a><br>*or*<br><code>if not RULE_CONDITION:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;goto RULE_START</code> <a href="#note-ctrl-4"><sup>4</sup></a>
+<code>Loop If Condition Is True</code> | <code>while RULE_CONDITION</code> <a href="#note-ctrl-3"><sup>3</sup></a><br>*or*<br><code>if RULE_CONDITION:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;goto RULE_START</code>
 <code>While(<i>condition</i>)</code> | <code>while <i>condition</i>:</code> <a href="#note-ctrl-2"><sup>2</sup></a>
 
 
 <a id="note-ctrl-1" href="#noteref-ctrl-1"><sup>1</sup></a> <code><i>label</i></code> represents the label that the <code>goto</code> instruction will jump to. Labels are an alphanumeric word followed by a colon, such as <code>lbl_0:</code>. They can only be placed after the <code>goto</code> statement, in the same rule.  
 <a id="note-ctrl-2" href="#noteref-ctrl-2"><sup>2</sup></a> Currently, these instructions are decompiled using their internal functions such as `__if__()`. In the future, they will be decompiled using the proper structures.  
 <a id="note-ctrl-3" href="#noteref-ctrl-3"><sup>3</sup></a> The <code>while</code> instruction is only used if not within another block; in that case, a <code>do:</code> instruction must be added at the beginning of the rule, with the necessary indentation. Note that the <code>while</code> instruction has no colon at the end.  
-<a id="note-ctrl-4" href="#noteref-ctrl-4"><sup>4</sup></a> Currently, the <code>continue</code> instruction always goes to the beginning of a do/while loop. This is set to be changed in a future release, where the <code>continue</code> instruction will go to the beginning of the innermost do/while, while, or for loop.  
 
 # Raycasts
 
