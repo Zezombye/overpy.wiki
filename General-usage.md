@@ -5,6 +5,8 @@
 
 # Decompiling your code
 
+Note: the decompiler is currently not yet working.
+
 Press Ctrl+Shift+P, then type "decompile". The "Decompile" command should pop up: ![owo](https://i.imgur.com/jzfo2Bj.png)
 
 You will then be able to paste your workshop code, but also to specify names for global and player variables: <br>![owo](https://i.imgur.com/d8tDN2l.png)
@@ -22,7 +24,3 @@ Press the "Compile" button at the top right: <br>![owo](https://i.imgur.com/RSrn
 You can also save the file to trigger a compilation (can be disabled in the options).
 
 If everything goes right, you should get a success notification, and the content of the code is copied into your clipboard. Else, you will get an error: <br>![owo](https://i.imgur.com/G72LoAk.png)
-
-# Notes
-
-It is recommended that you set VS Code to generate new files in LF mode, as OverPy does not support CRLF mode. To do so, go to Files -> Preferences -> type "eol" in the search box -> change from "auto" to "\n".<br>![owo](https://i.imgur.com/pSxAc71.png)
