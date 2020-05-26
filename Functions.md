@@ -112,10 +112,9 @@ Workshop function | OverPy representation
 
 Workshop function | OverPy representation
 ----------------- | ---------------
-<code>Is In Line Of Sight(<i>start</i>, <i>end</i>, <i>barrierLos</i>)</code> | <code>raycast(<i>start</i>, <i>end</i>, los=<i>barrierLos</i>).hasLoS()</code>
-<code>Raycast Hit Normal(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayerObjects</i>)</code> | <code>raycast(<i>start</i>, <i>end</i>, include=<i>include</i>, exclude=<i>exclude</i>, includePlayersObjects=<i>includePlayersObjects</i>).getNormal()</code>
-<code>Raycast Hit Player(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayerObjects</i>)</code> | <code>raycast(<i>start</i>, <i>end</i>, include=<i>include</i>, exclude=<i>exclude</i>, includePlayersObjects=<i>includePlayersObjects</i>).getPlayerHit()</code>
-<code>Raycast Hit Position(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayerObjects</i>)</code> | <code>raycast(<i>start</i>, <i>end</i>, include=<i>include</i>, exclude=<i>exclude</i>, includePlayersObjects=<i>includePlayersObjects</i>).getHitPosition()</code>
+<code>Raycast Hit Normal(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayerObjects</i>)</code> | <code>raycast(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayersObjects</i>).getNormal()</code>
+<code>Raycast Hit Player(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayerObjects</i>)</code> | <code>raycast(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayersObjects</i>).getPlayerHit()</code>
+<code>Raycast Hit Position(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayerObjects</i>)</code> | <code>raycast(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayersObjects</i>).getHitPosition()</code>
 
 # Chase
 
