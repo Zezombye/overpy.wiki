@@ -63,25 +63,23 @@ Workshop function | OverPy representation
 
 Workshop function | OverPy representation
 ----------------- | ---------------
-<code>Append To Array(<i>array</i>, <i>value</i>)</code> | <code><i>array</i>.append(<i>value</i>)</code> <a href="#note-array-1" id="noteref-array-1"><sup>1</sup></a> <a href="#note-array-2" id="noteref-array-2"><sup>2</sup></a>
+<code>Append To Array(<i>array</i>, <i>value</i>)</code> | <code><i>array</i>.concat(<i>value</i>)</code>
 <code>Remove From Array(<i>array</i>, <i>value</i>)</code> | <code><i>array</i>.exclude(<i>value</i>)</code>
 <code>Index Of Array Value(<i>array</i>, <i>value</i>)</code> | <code><i>array</i>.index(<i>value</i>)</code>
 <code>Empty Array(<i>array</i>, <i>value</i>)</code> | <code>[]</code>
-<code>Sorted Array(<i>array</i>, <i>valueRankFunction</i>)</code> | <code>sorted(<i>array</i>, lambda <i>elem</i>: <i>valueRankFunction</i>)</code> <a href="#note-array-3" id="noteref-array-3"><sup>3</sup></a>
-<code>Filtered Array(<i>array</i>, <i>condition</i>)</code> | <code>[<i>elem</i> for <i>elem</i> in <i>array</i> if <i>condition</i>]</code> <a href="#note-array-3"><sup>3</sup></a>
-<code>Is True For All(<i>array</i>, <i>condition</i>)</code> | <code>all([<i>condition</i> for <i>elem</i> in <i>array</i>])</code> <a href="#note-array-3"><sup>3</sup></a>
-<code>Is True For Any(<i>array</i>, <i>condition</i>)</code> | <code>any([<i>condition</i> for <i>elem</i> in <i>array</i>])</code> <a href="#note-array-3"><sup>3</sup></a>
-<code>Array Slice(<i>array</i>, <i>start</i>, <i>length</i>)</code> | <code><i>array</i>.slice(<i>start</i>, <i>length</i>)</code> <a href="#note-array-4" id="noteref-array-4"><sup>4</sup></a>
+<code>Sorted Array(<i>array</i>, <i>valueRankFunction</i>)</code> | <code>sorted(<i>array</i>, lambda <i>elem</i>: <i>valueRankFunction</i>)</code> <a href="#note-array-3" id="noteref-array-3"><sup>1</sup></a>
+<code>Filtered Array(<i>array</i>, <i>condition</i>)</code> | <code>[<i>elem</i> for <i>elem</i> in <i>array</i> if <i>condition</i>]</code> <a href="#note-array-3"><sup>1</sup></a>
+<code>Is True For All(<i>array</i>, <i>condition</i>)</code> | <code>all([<i>condition</i> for <i>elem</i> in <i>array</i>])</code> <a href="#note-array-3"><sup>1</sup></a>
+<code>Is True For Any(<i>array</i>, <i>condition</i>)</code> | <code>any([<i>condition</i> for <i>elem</i> in <i>array</i>])</code> <a href="#note-array-3"><sup>1</sup></a>
+<code>Array Slice(<i>array</i>, <i>start</i>, <i>length</i>)</code> | <code><i>array</i>.slice(<i>start</i>, <i>length</i>)</code> <a href="#note-array-4" id="noteref-array-4"><sup>2</sup></a>
 <code>Array Contains(<i>array</i>, <i>value</i>)</code> | <code><i>array</i> in <i>value</i></code>
 <code>Value In Array(<i>array</i>, <i>index</i>)</code> | <code><i>array</i>[<i>index</i>]</code>
 <code>First Of(<i>array</i>)</code> | <code><i>array</i>[0]</code>
-<code>Last Of(<i>array</i>)</code> | <code><i>array</i>[-1]</code> <a href="#note-array-5" id="noteref-array-5"><sup>5</sup></a>
+<code>Last Of(<i>array</i>)</code> | <code><i>array</i>[-1]</code> <a href="#note-array-5" id="noteref-array-5"><sup>3</sup></a>
 
-<a id="note-var-1" href="#noteref-var-1"><sup>1</sup></a> Literal arrays can also be used: <code>[1,2]</code> will resolve to <code>[].append(1).append(2)</code>.  
-<a id="note-var-2" href="#noteref-var-2"><sup>2</sup></a> The <code>append()</code> function is really <code>extend()</code>, as <code>[1,2].append([3,4])</code> will result in <code>[1,2,3,4]</code> rather than <code>[1,2,[3,4]]</code>. As such, nested arrays cannot be declared literally.  
-<a id="note-var-3" href="#noteref-var-3"><sup>3</sup></a> <code><i>elem</i></code> represents the <code>Current Array Element</code> workshop value. It must be given a name (usually <code>i</code> or <code>x</code>).  
-<a id="note-var-4" href="#noteref-var-4"><sup>4</sup></a> Python's slice syntax <code>[start:end]</code> is not used because the workshop slice is start/length instead of start/end.  
-<a id="note-var-5" href="#noteref-var-5"><sup>5</sup></a> You cannot use the special <code>-1</code> value at runtime. As such, setting variable <code>A</code> to <code>-1</code> then accessing <code>array[A]</code> will not return the last element.
+<a id="note-var-3" href="#noteref-var-3"><sup>1</sup></a> <code><i>elem</i></code> represents the <code>Current Array Element</code> workshop value. It must be given a name (usually <code>i</code> or <code>x</code>).  
+<a id="note-var-4" href="#noteref-var-4"><sup>2</sup></a> Python's slice syntax <code>[start:end]</code> is not used because the workshop slice is start/length instead of start/end.  
+<a id="note-var-5" href="#noteref-var-5"><sup>3</sup></a> You cannot use the special <code>-1</code> value at runtime. As such, setting variable <code>A</code> to <code>-1</code> then accessing <code>array[A]</code> will not return the last element.
 
 # Control flow
 
