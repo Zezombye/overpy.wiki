@@ -75,11 +75,10 @@ Workshop function | OverPy representation
 <code>Array Contains(<i>array</i>, <i>value</i>)</code> | <code><i>array</i> in <i>value</i></code>
 <code>Value In Array(<i>array</i>, <i>index</i>)</code> | <code><i>array</i>[<i>index</i>]</code>
 <code>First Of(<i>array</i>)</code> | <code><i>array</i>[0]</code>
-<code>Last Of(<i>array</i>)</code> | <code><i>array</i>[-1]</code> <a href="#note-array-5" id="noteref-array-5"><sup>3</sup></a>
+<code>Last Of(<i>array</i>)</code> | <code><i>array</i>.last</code>
 
 <a id="note-var-3" href="#noteref-var-3"><sup>1</sup></a> <code><i>elem</i></code> represents the <code>Current Array Element</code> workshop value. It must be given a name (usually <code>i</code> or <code>x</code>).  
 <a id="note-var-4" href="#noteref-var-4"><sup>2</sup></a> Python's slice syntax <code>[start:end]</code> is not used because the workshop slice is start/length instead of start/end.  
-<a id="note-var-5" href="#noteref-var-5"><sup>3</sup></a> You cannot use the special <code>-1</code> value at runtime. As such, setting variable <code>A</code> to <code>-1</code> then accessing <code>array[A]</code> will not return the last element.
 
 # Control flow
 
