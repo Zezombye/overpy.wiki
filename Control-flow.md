@@ -11,8 +11,6 @@ elif A == 3:
     B = 4
 ```
 
-This will compile to `Skip If` instructions, though in the future it is planned that these statements compile to the new `If`, `Else If` and `Else` instructions that were recently added.
-
 # Loops
 
 ## While loop
@@ -35,7 +33,7 @@ do:
 while A == 1
 ```
 
-It compiles to the workshop's `Loop` or `Loop If` instruction. As this instruction always goes to the beginning of the rule, the `do:` statement must always be at the beginning of the rule (excluding rule conditions and other `do:` statements).
+It compiles to the workshop's `Loop` or `Loop If` instruction. As this instruction always goes to the beginning of the rule, the `do:` statement must always be at the beginning of the rule (excluding other `do:` statements).
 
 Note that the `while` statement has no ending colon.
 
@@ -59,7 +57,7 @@ As such, you can use the `range(start, stop)` and `range(stop)` signatures.
 
 # The `RULE_CONDITION` pseudo-value
 
-An `if`, `elif`, or `do... while` statement can use the `RULE_CONDITION` pseudo-value, that represents all rule conditions. 
+An `if` or `do... while` statement can use the `RULE_CONDITION` pseudo-value, that represents all rule conditions. 
 
 It compiles to `Loop/Abort if condition is true/false`. As such, it can only be used in the following cases:
 
