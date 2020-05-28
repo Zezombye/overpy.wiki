@@ -5,5 +5,6 @@
 - [Functions](https://github.com/Zezombye/overpy/wiki/Functions)
 - [Control Flow](https://github.com/Zezombye/overpy/wiki/Control-flow)
 - [Strings](https://github.com/Zezombye/overpy/wiki/Strings)
+- [Compiler Options](https://github.com/Zezombye/overpy/wiki/Compiler-options)
 - [Preprocessing](https://github.com/Zezombye/overpy/wiki/Preprocessing)
 - [Advanced Constructs](https://github.com/Zezombye/overpy/wiki/Advanced-constructs)
