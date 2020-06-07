@@ -4,7 +4,7 @@ Compiler options begin with the `#!` operator, not indented.
 
 Inserts the text of the specified file. The file path can be relative; if so, it is relative to the main file. For example:
 
-```C
+```hs
 #!include "heroes/zenyatta.opy"
 #!include "../main.opy"
 ```
@@ -13,7 +13,7 @@ Inserts the text of the specified file. The file path can be relative; if so, it
 
 Specifies an .opy file as the main file (implying the current file is a module). This directive MUST be placed at the very beginning of the file. For example:
 
-```C
+```hs
 #!mainFile "../main.opy"
 ```
 
@@ -35,6 +35,6 @@ The following obfuscation methods are applied:
 
 Suppresses the specified warnings globally across the program. Warnings must be separated by a space. Example:
 
-```C
+```hs
 #!suppressWarnings w_type_check w_unsuitable_event
 ```
