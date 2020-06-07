@@ -4,7 +4,7 @@ Preprocessing is an important part of OverPy and allows extending its power way 
 
 Normal macros are declared with the `#!define` directive:
 
-```
+```hs
 #!define TEAM_HUMANS 1
 #!define TEAM_ZOMBIES 2
 ```
@@ -15,7 +15,7 @@ This is primarly useful for declaring enums or constants.
 
 Function macros are declared with the `#!define` directive, but have parameters for the macro:
 
-```
+```hs
 #!define setUsefulVars(x)     hasFirstInfectionPassed = x\
     currentSection = x\
     firstInfectionLoopIndex = x\
@@ -29,7 +29,7 @@ You must be careful to use parentheses where you must, as macros are a literal r
 
 For example, given this function:
 
-```python
+```hs
 #!define sum(a,b) a+b
 ```
 
@@ -41,7 +41,9 @@ This macro should be declared instead as `#!define sum(a,b) ((a)+(b))`: parenthe
 
 You can do script macros with the special `__script__` function. For example:
 
-```#!define addFive(x) __script__("addfive.js")```
+```hs
+#!define addFive(x) __script__("addfive.js")
+```
 
 The content of `addfive.js` is simply `x+5` (no `return`!)
 
