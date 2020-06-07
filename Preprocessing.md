@@ -25,6 +25,18 @@ Function macros are declared with the `#!define` directive, but have parameters 
     
 Note the usage of the backslashed lines to make a multi-line macro.
 
+You must be careful to use parentheses where you must, as macros are a literal replacement!
+
+For example, given this function:
+
+```python
+#!define sum(a,b) a+b
+```
+
+then `sum(3,4)*3` will be resolved as `3+4*3` and `sum(3,4*3)` will be resolved as `3+4*3`.
+
+This macro should be declared instead as `#!define sum(a,b) ((a)+(b))`: parentheses around the whole macro definition, and around each argument.
+
 # Javascript macros
 
 You can do script macros with the special `__script__` function. For example:
