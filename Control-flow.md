@@ -9,6 +9,8 @@ elif A == 2:
     B = 3
 elif A == 3:
     B = 4
+else:
+    B = 5
 ```
 
 # Loops
