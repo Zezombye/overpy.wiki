@@ -9,7 +9,6 @@ Syntax-wise, the following has been changed from Python:
 Behavior-wise, knowledge of the workshop is helpful to know what is possible and what isn't. Here are some of the things that change from Python:
 
 - String concatenation is not done using the "+" operator, but using the `format` function.
-- The modulo operator has higher precedence than the multiplication/division operator.
 - The `range()` function is only usable in a for loop, and its behavior changes a little from Python. For example, take the following code:
 
 ```python
