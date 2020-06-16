@@ -21,11 +21,9 @@ Workshop function | OverPy representation
 <code>Subtract(<i>op1</i>, <i>op2</i>)</code> | <code><i>op1</i> - <i>op2</i></code>
 <code>Multiply(<i>op1</i>, <i>op2</i>)</code> | <code><i>op1</i> * <i>op2</i></code>
 <code>Divide(<i>op1</i>, <i>op2</i>)</code> | <code><i>op1</i> / <i>op2</i></code>
-<code>Modulo(<i>op1</i>, <i>op2</i>)</code> | <code><i>op1</i> % <i>op2</i></code> <a href="#note-op-1" id="noteref-op-1"><sup>1</sup></a>
+<code>Modulo(<i>op1</i>, <i>op2</i>)</code> | <code><i>op1</i> % <i>op2</i></code>
 <code>Raise To Power(<i>op1</i>, <i>op2</i>)</code> | <code><i>op1</i> ** <i>op2</i></code>
 <code>If-Then-Else(<i>condition</i>, <i>op1</i>, <i>op2</i>)</code> | <code><i>op1</i> if <i>condition</i> else <i>op2</i></code>
-
-<a id="note-op-1" href="#noteref-op-1"><sup>1</sup></a> The modulo operator has a higher precedence than the division or multiplication operator.
 
 # Variables
 
