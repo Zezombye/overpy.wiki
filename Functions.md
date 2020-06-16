@@ -11,6 +11,9 @@ It is advised to rely on the VS Code autocompletion. If you cannot find a functi
 Below are the functions that have a special syntax. The italic words indicate arguments; these should be replaced by the appropriate arguments.
 
 # Math and Boolean operators
+
+OverPy follows the same operator precedence as [python's](https://docs.python.org/3/reference/expressions.html#operator-precedence). 
+
 Workshop function | OverPy representation
 ----------------- | ---------------
 <code>And(<i>op1</i>, <i>op2</i>)</code> | <code><i>op1</i> and <i>op2</i></code>
