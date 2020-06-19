@@ -124,3 +124,9 @@ goto loc+A
 This is however not recommended and can lead to very confusing code; you should consider using switches instead.
 
 These statements are compiled to `Skip` or `Skip If` instructions.
+
+OverPy guarantees a fixed amount of instructions:
+- Each logical line counts for one instruction.
+- Each unindent counts for one instruction.
+
+This is true regardless of optimizations.
