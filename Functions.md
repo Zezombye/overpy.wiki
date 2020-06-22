@@ -8,9 +8,11 @@ Most function names in OverPy follow these rules:
 
 It is advised to rely on the VS Code autocompletion. If you cannot find a function name, decompile the workshop function to get the OverPy name.
 
+The list of functions that just have the name change applied are [here](https://github.com/Zezombye/overpy/blob/master/FUNCTIONS.md).
+
 Below are the functions that have a special syntax. The italic words indicate arguments; these should be replaced by the appropriate arguments.
 
-# Math and Boolean operators
+## Math and Boolean operators
 
 OverPy follows the same operator precedence as [python's](https://docs.python.org/3/reference/expressions.html#operator-precedence). 
 
@@ -28,7 +30,7 @@ Workshop function | OverPy representation
 <code>Raise To Power(<i>op1</i>, <i>op2</i>)</code> | <code><i>op1</i> ** <i>op2</i></code>
 <code>If-Then-Else(<i>condition</i>, <i>op1</i>, <i>op2</i>)</code> | <code><i>op1</i> if <i>condition</i> else <i>op2</i></code>
 
-# Variables
+## Variables
 
 Workshop function | OverPy representation
 ----------------- | ---------------
@@ -61,7 +63,7 @@ Workshop function | OverPy representation
 <code>Modify Player Variable(<i>player</i>, <i>variable</i>, Add, <i>value</i>)</code> | <code><i>player</i>.<i>variable</i> += <i>value</i></code>
 <code>Modify Player Variable At Index(<i>player</i>, <i>variable</i>, <i>index</i>, Add, <i>value</i>)</code> | <code><i>player</i>.<i>variable</i>[<i>index</i>] += <i>value</i></code>
 
-# Arrays
+## Arrays
 
 Workshop function | OverPy representation
 ----------------- | ---------------
@@ -82,7 +84,7 @@ Workshop function | OverPy representation
 <a id="note-var-3" href="#noteref-var-3"><sup>1</sup></a> <code><i>elem</i></code> represents the <code>Current Array Element</code> workshop value. It must be given a name (usually <code>i</code> or <code>x</code>).  
 <a id="note-var-4" href="#noteref-var-4"><sup>2</sup></a> Python's slice syntax <code>[start:end]</code> is not used because the workshop slice is start/length instead of start/end.  
 
-# Control flow
+## Control flow
 
 Workshop function | OverPy representation
 ----------------- | ---------------
@@ -110,7 +112,7 @@ Workshop function | OverPy representation
 <a id="note-ctrl-1" href="#noteref-ctrl-1"><sup>1</sup></a> <code><i>label</i></code> represents the label that the <code>goto</code> instruction will jump to. Labels are an alphanumeric word followed by a colon, such as <code>lbl_0:</code>. They can only be placed after the <code>goto</code> statement, in the same rule.  
 <a id="note-ctrl-3" href="#noteref-ctrl-3"><sup>2</sup></a> The <code>while</code> instruction is only used if not within another block; in that case, a <code>do:</code> instruction must be added at the beginning of the rule, with the necessary indentation. Note that the <code>while</code> instruction has no colon at the end.  
 
-# Raycasts
+## Raycasts
 
 Workshop function | OverPy representation
 ----------------- | ---------------
@@ -118,7 +120,7 @@ Workshop function | OverPy representation
 <code>Raycast Hit Player(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayerObjects</i>)</code> | <code>raycast(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayersObjects</i>).getPlayerHit()</code>
 <code>Raycast Hit Position(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayerObjects</i>)</code> | <code>raycast(<i>start</i>, <i>end</i>, <i>include</i>, <i>exclude</i>, <i>includePlayersObjects</i>).getHitPosition()</code>
 
-# Chase
+## Chase
 
 Workshop function | OverPy representation
 ----------------- | ---------------
@@ -129,7 +131,7 @@ Workshop function | OverPy representation
 <code>Stop Chasing Global Variable(<i>variable</i>)</code> | <code>stopChasingVariable(<i>variable</i>)</code>
 <code>Stop Chasing Player Variable(<i>player</i>, <i>variable</i>)</code> | <code>stopChasingVariable(<i>player</i>.<i>variable</i>)</code>
 
-# Rounding
+## Rounding
 
 Workshop function | OverPy representation
 ----------------- | ---------------
@@ -137,7 +139,7 @@ Workshop function | OverPy representation
 <code>Round To Integer(<i>value</i>, Down)</code> | <code>floor(<i>value</i>)</code>
 <code>Round To Integer(<i>value</i>, To Nearest)</code> | <code>round(<i>value</i>)</code>
 
-# Vectors
+## Vectors
 
 Workshop function | OverPy representation
 ----------------- | ---------------
@@ -146,9 +148,21 @@ Workshop function | OverPy representation
 <code>Z Component Of(<i>vector</i>)</code> | <code><i>vector</i>.z</code>
 
 
-# Subroutines
+## Subroutines
 
 Workshop function | OverPy representation
 ----------------- | ---------------
 <code>Call Subroutine(<i>subroutine</i>)</code> | <code><i>subroutine</i>()</code>
 <code>Start Rule(<i>subroutine</i>, <i>behavior</i>)</code> | <code>async(<i>subroutine</i>, <i>behavior</i>)</code>
+
+## Functions that accept alternative representations
+
+Workshop function | OverPy representation
+----------------- | ---------------
+<code>Wait(<i>time</i>, <i>behavior</i>)</code> | <code>wait(<i>time</i>, <i>behavior</i>)</code>
+<code>Wait(<i>time</i>, Ignore Condition)</code> | <code>wait(<i>time</i>)</code>
+<code>Wait(0.016, Ignore Condition)</code> | <code>wait()</code>
+<code>Create HUD Text(..., <i>header</i>, <i>subheader</i>, <i>text</i>, ...)</code> | <code>hudText(..., <i>header</i>, <i>subheader</i>, <i>text</i>, ...)</code>
+<code>Create HUD Text(..., <i>header</i>, null, null, ...)</code> | <code>hudHeader(..., <i>header</i>, ...)</code>
+<code>Create HUD Text(..., null, <i>subheader</i>, null, ...)</code> | <code>hudSubheader(..., <i>subheader</i>, ...)</code>
+<code>Create HUD Text(..., null, null, <i>text</i>, ...)</code> | <code>hudSubtext(..., <i>text</i>, ...)</code>
