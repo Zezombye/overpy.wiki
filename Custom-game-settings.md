@@ -27,4 +27,4 @@ settings {
 }
 ```
 
-However, until #149 is implemented, it is advised to create the settings in the Overwatch UI, then to decompile them, due to the lack of autocompletion.
+However, until [#149](https://github.com/Zezombye/overpy/issues/149) is implemented, it is advised to create the settings in the Overwatch UI, then to decompile them, due to the lack of autocompletion.
