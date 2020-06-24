@@ -6,5 +6,6 @@
 - [Control Flow](https://github.com/Zezombye/overpy/wiki/Control-flow)
 - [Strings](https://github.com/Zezombye/overpy/wiki/Strings)
 - [Compiler Options](https://github.com/Zezombye/overpy/wiki/Compiler-options)
+- [Custom game settings](https://github.com/Zezombye/overpy/wiki/Custom-game-settings)
 - [Preprocessing](https://github.com/Zezombye/overpy/wiki/Preprocessing)
 - [Advanced Constructs](https://github.com/Zezombye/overpy/wiki/Advanced-constructs)
