@@ -72,6 +72,7 @@ Workshop function | OverPy representation
 <code>Index Of Array Value(<i>array</i>, <i>value</i>)</code> | <code><i>array</i>.index(<i>value</i>)</code>
 <code>Empty Array(<i>array</i>, <i>value</i>)</code> | <code>[]</code>
 <code>Sorted Array(<i>array</i>, <i>valueRankFunction</i>)</code> | <code>sorted(<i>array</i>, lambda <i>elem</i>: <i>valueRankFunction</i>)</code> <a href="#note-array-3" id="noteref-array-3"><sup>1</sup></a>
+<code>Mapped Array(<i>array</i>, <i>mappingFunction</i>)</code> | <code>[<i>mappingFunction</i> for <i>elem</i> in <i>array</i>]</code> <a href="#note-array-3"><sup>1</sup></a> <a href="#note-array-5"><sup>3</sup></a>
 <code>Filtered Array(<i>array</i>, <i>condition</i>)</code> | <code>[<i>elem</i> for <i>elem</i> in <i>array</i> if <i>condition</i>]</code> <a href="#note-array-3"><sup>1</sup></a>
 <code>Is True For All(<i>array</i>, <i>condition</i>)</code> | <code>all([<i>condition</i> for <i>elem</i> in <i>array</i>])</code> <a href="#note-array-3"><sup>1</sup></a>
 <code>Is True For Any(<i>array</i>, <i>condition</i>)</code> | <code>any([<i>condition</i> for <i>elem</i> in <i>array</i>])</code> <a href="#note-array-3"><sup>1</sup></a>
@@ -83,6 +84,17 @@ Workshop function | OverPy representation
 
 <a id="note-var-3" href="#noteref-var-3"><sup>1</sup></a> <code><i>elem</i></code> represents the <code>Current Array Element</code> workshop value. It must be given a name (usually <code>i</code> or <code>x</code>).  
 <a id="note-var-4" href="#noteref-var-4"><sup>2</sup></a> Python's slice syntax <code>[start:end]</code> is not used because the workshop slice is start/length instead of start/end.  
+<a id="note-var-5" href="#noteref-var-5"><sup>3</sup></a> A mapped array containing a filtered array can be combined using Python's syntax: `Mapped Array(Filtered Array(A, Current Array Element == B), Current Array Element + 2)` -> `[i+2 for i in A if i == B]`.
+
+The `Current Array Index` can be specified with another parameter, that is placed after `Current Array Element`, separated by a comma. For example:
+
+`[elem+index for elem, index in array]`
+
+Or, to reverse an array:
+
+`sorted(array, lambda _, i: -i)`
+
+Note that the `Current Array Element` is specified by an underscore, as it is not used.
 
 ## Control flow
 
@@ -154,6 +166,16 @@ Workshop function | OverPy representation
 ----------------- | ---------------
 <code>Call Subroutine(<i>subroutine</i>)</code> | <code><i>subroutine</i>()</code>
 <code>Start Rule(<i>subroutine</i>, <i>behavior</i>)</code> | <code>async(<i>subroutine</i>, <i>behavior</i>)</code>
+
+## Workshop Settings
+
+Workshop function | OverPy representation
+----------------- | ---------------
+<code>Workshop Setting Integer(<i>category</i>, <i>name</i>, <i>default</i>, <i>min</i>, <i>max</i>)</code> | <code>createWorkshopSetting(int<<i>min</i>:<i>max</i>>, <i>category</i>, <i>name</i>, <i>default</i>)</code>
+<code>Workshop Setting Real(<i>category</i>, <i>name</i>, <i>default</i>, <i>min</i>, <i>max</i>)</code> | <code>createWorkshopSetting(float<<i>min</i>:<i>max</i>>, <i>category</i>, <i>name</i>, <i>default</i>)</code>
+<code>Workshop Setting Toggle(<i>category</i>, <i>name</i>, <i>default</i>)</code> | <code>createWorkshopSetting(bool, <i>category</i>, <i>name</i>, <i>default</i>)</code>
+
+Types such as `unsigned int` (0 to infinity), `signed int` (-infinity to 0), or `int` (-infinity to +infinity) can also be used (same for `float`).
 
 ## Functions that accept alternative representations
 
