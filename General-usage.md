@@ -13,7 +13,7 @@ Once you click on "decompile", a save prompt will pop up; just select the locati
 
 If everything goes well, you will be able to start coding in OverPy: ![owo](https://i.imgur.com/QaPn8pF.png)
 
-Decompiling then compiling a gamemode, without any changes, should yield the same effective gamemode (unless you use dynamic gotos; see #129).
+Decompiling then compiling a gamemode, without any changes, should yield the same effective gamemode.
 
 # Compiling
 
