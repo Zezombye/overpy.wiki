@@ -5,8 +5,6 @@
 
 # Decompiling your code
 
-Note: the decompiler is currently not yet working.
-
 Press Ctrl+Shift+P, then type "decompile". The "Decompile" command should pop up: ![owo](https://i.imgur.com/jzfo2Bj.png)
 
 You will then be able to paste your workshop code, but also to specify names for global and player variables: <br>![owo](https://i.imgur.com/d8tDN2l.png)
