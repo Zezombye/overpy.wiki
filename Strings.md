@@ -6,6 +6,10 @@ Successive strings are concatenated: `"string1""string2"` will resolve to `"stri
 
 The escape sequence \n is supported within strings. Strings are also multiline by default (no need for triple quotes), therefore a literal newline within a string will be compiled as a \n.
 
+The escape sequences `\xHH` (byte escape) and `\uHHHH` (unicode escape) are also supported, where `H` is an hexadecimal digit. For example, `"\u3000"` will output a fullwidth space.
+
+String entities, using the escape sequence `\&`, can also be used to not have to look up unicode characters: `"\&black_square;"` is the same as `"■"`.
+
 # String modifiers
 
 String modifiers are placed just before the string, such as `w"fullwidth string"`. There are currently 4 string modifiers:
@@ -17,6 +21,6 @@ String modifiers are placed just before the string, such as `w"fullwidth string"
 
 # Strings in workshop
 
-Custom strings in workshop are limited to 128 bytes (with UTF-8 encoding). OverPy automatically splits a string if it is more than 128 bytes. Note, however, that HUD Texts can only display a maximum of 512 bytes per string.
+Custom strings in workshop are limited to 128 bytes (with UTF-8 encoding). OverPy automatically splits a string if it is more than 128 bytes. However, a string length cannot be more than 511 bytes, even with concatenation.
 
 Strings are also limited to 3 placeholders. OverPy automatically splits the string so that each placeholder is resolved. Therefore, you can use more than 3 different placeholders in one string.
