@@ -49,128 +49,23 @@ B = [4, 2, 3][[0, Hero.ANA, Hero.ASHE].index(A)]
 
 Therefore, a dictionary cannot be declared alone; it must always be accessed.
 
-# Inline arrays
+# Enums
 
-Inline arrays, such as `[1,2,3]` are extremely useful, even if simple to use. They allow completely bypassing the need for strings in variables.
+Enums can be declared to avoid manually declaring several macros:
 
-Here is for example some code that displays a progress bar:
+```java
+enum GameStatus:
+    GAME_NOT_STARTED = 1,
+    GAME_IN_PROGRESS,
+    GAME_FINISHED
 
-```python
-@Rule "Player is resurrecting"
-@Event eachPlayer
-if eventPlayer.isRezzing:
-    do:
-        if eventPlayer.rezTimer/REZ_DURATION*10 > eventPlayer.progressBarInt:
-            destroyHudText(eventPlayer.progressHudText)
-            wait(0.016)
-            if eventPlayer.rezTimer < REZ_DURATION/10:
-                createRezHud("Resurrecting {}... □□□□□□□□□□".format(eventPlayer.rezTarget))
-            elif eventPlayer.rezTimer < REZ_DURATION/10*2:
-                createRezHud("Resurrecting {}... ■□□□□□□□□□".format(eventPlayer.rezTarget))
-            elif eventPlayer.rezTimer < REZ_DURATION/10*3:
-                createRezHud("Resurrecting {}... ■■□□□□□□□□".format(eventPlayer.rezTarget))
-            elif eventPlayer.rezTimer < REZ_DURATION/10*4:
-                createRezHud("Resurrecting {}... ■■■□□□□□□□".format(eventPlayer.rezTarget))
-            elif eventPlayer.rezTimer < REZ_DURATION/10*5:
-                createRezHud("Resurrecting {}... ■■■■□□□□□□".format(eventPlayer.rezTarget))
-            elif eventPlayer.rezTimer < REZ_DURATION/10*6:
-                createRezHud("Resurrecting {}... ■■■■■□□□□□".format(eventPlayer.rezTarget))
-            elif eventPlayer.rezTimer < REZ_DURATION/10*7:
-                createRezHud("Resurrecting {}... ■■■■■■□□□□".format(eventPlayer.rezTarget))
-            elif eventPlayer.rezTimer < REZ_DURATION/10*8:
-                createRezHud("Resurrecting {}... ■■■■■■■□□□".format(eventPlayer.rezTarget))
-            elif eventPlayer.rezTimer < REZ_DURATION/10*9:
-                createRezHud("Resurrecting {}... ■■■■■■■■□□".format(eventPlayer.rezTarget))
-            else:
-                createRezHud("Resurrecting {}... ■■■■■■■■■□".format(eventPlayer.rezTarget))
-            eventPlayer.progressHudText = getLastCreatedText()
-        wait(0.1)
-    while RULE_CONDITION
+enum Team:
+    HUMANS = Team.2,
+    ZOMBIES = Team.1,
+
+rule "Kill zombies when game has finished":
+    @Condition gameStatus == GameStatus.GAME_FINISHED
+    kill(getPlayers(Team.ZOMBIES), null)
 ```
 
-This can be converted to a switch:
-```python
-@Rule "Player is resurrecting"
-@Event eachPlayer
-if eventPlayer.isRezzing:
-    do:
-        if eventPlayer.rezTimer/REZ_DURATION*10 > eventPlayer.progressBarInt:
-            destroyHudText(eventPlayer.progressHudText)
-            wait(0.016)
-            switch floor(eventPlayer.rezTimer/10):
-            case 1:
-                createRezHud("Resurrecting {}... □□□□□□□□□□".format(eventPlayer.rezTarget))
-            case 2:
-                createRezHud("Resurrecting {}... ■□□□□□□□□□".format(eventPlayer.rezTarget))
-            case 3:
-                createRezHud("Resurrecting {}... ■■□□□□□□□□".format(eventPlayer.rezTarget))
-            case 4:
-                createRezHud("Resurrecting {}... ■■■□□□□□□□".format(eventPlayer.rezTarget))
-            case 5:
-                createRezHud("Resurrecting {}... ■■■■□□□□□□".format(eventPlayer.rezTarget))
-            case 6:
-                createRezHud("Resurrecting {}... ■■■■■□□□□□".format(eventPlayer.rezTarget))
-            case 7:
-                createRezHud("Resurrecting {}... ■■■■■■□□□□".format(eventPlayer.rezTarget))
-            case 8:
-                createRezHud("Resurrecting {}... ■■■■■■■□□□".format(eventPlayer.rezTarget))
-            case 9:
-                createRezHud("Resurrecting {}... ■■■■■■■■□□".format(eventPlayer.rezTarget))
-            default:
-                createRezHud("Resurrecting {}... ■■■■■■■■■□".format(eventPlayer.rezTarget))
-            eventPlayer.progressHudText = getLastCreatedText()
-        wait(0.1)
-    while RULE_CONDITION
-```
-
-The loop can completely be removed by using a dictionary and another rule, which also removes the artifacts caused by hud text creation:
-
-```python
-@Rule "Player is resurrecting"
-@Event eachPlayer
-if eventPlayer.isRezzing:
-    createRezHud("Resurrecting {}... {}".format(eventPlayer.rezTarget, {
-        0: "□□□□□□□□□□",
-        1: "■□□□□□□□□□",
-        2: "■■□□□□□□□□",
-        3: "■■■□□□□□□□",
-        4: "■■■■□□□□□□",
-        5: "■■■■■□□□□□",
-        6: "■■■■■■□□□□",
-        7: "■■■■■■■□□□",
-        8: "■■■■■■■■□□",
-        9: "■■■■■■■■■□",
-    }[floor(eventPlayer.rezTimer/10)]))
-    eventPlayer.progressHudText = getLastCreatedText()
-
-@Rule "player is no longer resurrecting"
-@Event eachPlayer
-if not eventPlayer.isRezzing:
-    destroyHudText(eventPlayer.progressHudText)
-```
-
-As the dictionary value is always a number, we can use inline arrays:
-
-```python
-@Rule "Player is resurrecting"
-@Event eachPlayer
-if eventPlayer.isRezzing:
-    createRezHud("Resurrecting {}... {}".format(eventPlayer.rezTarget, [
-        "□□□□□□□□□□",
-        "■□□□□□□□□□",
-        "■■□□□□□□□□",
-        "■■■□□□□□□□",
-        "■■■■□□□□□□",
-        "■■■■■□□□□□",
-        "■■■■■■□□□□",
-        "■■■■■■■□□□",
-        "■■■■■■■■□□",
-        "■■■■■■■■■□",
-    ][floor(eventPlayer.rezTimer/10)]))
-    eventPlayer.progressHudText = getLastCreatedText()
-
-@Rule "player is no longer resurrecting"
-@Event eachPlayer
-if not eventPlayer.isRezzing:
-    destroyHudText(eventPlayer.progressHudText)
-```
+If an enum member is not given a value, it will take the previous value plus 1 (or 0 if it is the first value). You can also extend existing enums, such as the `Team` enum in this example.
