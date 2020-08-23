@@ -70,7 +70,7 @@ Workshop function | OverPy representation
 <code>Append To Array(<i>array</i>, <i>value</i>)</code> | <code><i>array</i>.concat(<i>value</i>)</code>
 <code>Remove From Array(<i>array</i>, <i>value</i>)</code> | <code><i>array</i>.exclude(<i>value</i>)</code>
 <code>Index Of Array Value(<i>array</i>, <i>value</i>)</code> | <code><i>array</i>.index(<i>value</i>)</code>
-<code>Empty Array(<i>array</i>, <i>value</i>)</code> | <code>[]</code>
+<code>Empty Array</code> | <code>[]</code>
 <code>Sorted Array(<i>array</i>, <i>valueRankFunction</i>)</code> | <code>sorted(<i>array</i>, lambda <i>elem</i>: <i>valueRankFunction</i>)</code> <a href="#note-array-3" id="noteref-array-3"><sup>1</sup></a>
 <code>Mapped Array(<i>array</i>, <i>mappingFunction</i>)</code> | <code>[<i>mappingFunction</i> for <i>elem</i> in <i>array</i>]</code> <a href="#note-array-3"><sup>1</sup></a> <a href="#note-array-5"><sup>3</sup></a>
 <code>Filtered Array(<i>array</i>, <i>condition</i>)</code> | <code>[<i>elem</i> for <i>elem</i> in <i>array</i> if <i>condition</i>]</code> <a href="#note-array-3"><sup>1</sup></a>
