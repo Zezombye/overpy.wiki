@@ -34,7 +34,7 @@ globalvar myVar 100
 
 This will declare a global variable with name `myVar` and index of 100. The index can be omitted; if omitted, OverPy will automatically assign a free index. Default variable names (A-Z, AA-DX) don't need to be declared.
 
-Declaring player variables and subroutines is done in a similar way with the `playervar` and `subroutine` keywords. Note that these instructions must be placed before any rule.
+Declaring player variables and subroutines is done in a similar way with the `playervar` and `subroutine` keywords.
 
 Declaring lobby settings is done by the `settings` keyword, which must be followed by an object. It is recommended to edit the settings within Overwatch, then decompile it, to get the necessary syntax.
 
