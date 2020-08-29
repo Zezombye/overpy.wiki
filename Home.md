@@ -1,6 +1,6 @@
 # Overview
 
-OverPy is a python-like high level language for the Overwatch workshop, allowing you to code your gamemodes with modern development practices: multiple files, switches, dictionaries, macros, function macros, built-in JS preprocessing...
+OverPy is a high level language for the Overwatch workshop with a Python-like syntax, allowing you to code your gamemodes with modern development practices: multiple files, switches, dictionaries, macros, function macros, enums, built-in JS preprocessing...
 
 It contains both a compiler, and a decompiler, to allow you to quickly convert your existing gamemodes to OverPy.
 
