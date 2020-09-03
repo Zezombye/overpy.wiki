@@ -7,7 +7,7 @@
 
 Press Ctrl+Shift+P, then type "decompile". The "Decompile" command should pop up: ![owo](https://i.imgur.com/jzfo2Bj.png)
 
-You will then be able to paste your workshop code, but also to specify names for global and player variables: <br>![owo](https://i.imgur.com/d8tDN2l.png)
+You will then be able to paste your workshop code: <br>![owo](https://i.imgur.com/d8tDN2l.png)
 
 Once you click on "decompile", a save prompt will pop up; just select the location where you wish to create the file. ![owo](https://i.imgur.com/V7v33j3.png)
 
