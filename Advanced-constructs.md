@@ -44,7 +44,7 @@ The workshop has no concept of exceptions, and therefore if a key doesn't exist,
 
 This dictionary is internally converted to:
 ```python
-B = [4, 2, 3][[0, Hero.ANA, Hero.ASHE].index(A)]
+B = [4, 2, 3][max(false, [0, Hero.ANA, Hero.ASHE].index(A))]
 ```
 
 Therefore, a dictionary cannot be declared alone; it must always be accessed.
