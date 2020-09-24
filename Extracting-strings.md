@@ -65,4 +65,4 @@ To check if we reached the end of string, we compare the string found so far wit
 
 If this were false, then we are missing a character in our dictionary.
 
-## Example code: Extracting a battletag
+## Example code: Extracting a username
