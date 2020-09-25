@@ -151,4 +151,105 @@ rule "Extract the string":
         print("Extraction was not successful :(")
 ```
 
-## Example code: Extracting a username
+## Example usage: Displaying an battletag in fullwidth
+
+Battletags (well, without the #1234 part as we cannot get it in the workshop) are of a length of maximum 12 characters. However, this does not mean 12 bytes, as players can have characters over 1 byte (strings are encoded in UTF-8, so any character not in the ascii table will be at least 2 bytes).
+
+This example only focuses on alphanumeric characters that are 1 byte. It would be possible to extract characters of more than 2 bytes, however this would require a change in the extraction loop and an understanding of UTF-8 encoding.
+
+For example, the characters `é` and `à` are respectively encoded as `c3 a9` and `c3 a0`. Meanwhile, the characters `¤` and `²` are encoded as `c2 a4` and `c2 b2`. This means that if the extractor matches `é`, it matched a `c3` byte and the character could be `é` or `à` (or maybe another unicode character which is not in the dictionary). The extractor must not append anything to the extracted string, but this time redo the test with a padding of length `511-2` on both sides (instead of `511-1`). This is left as an exercise to the reader.
+
+```python
+
+#The maximum length of a battletag is 12 bytes.
+#!define STR_MAX_LENGTH 12
+
+#The base string for padding. It could be generated automatically but this saves time.
+#Should be 511 - STR_MAX_LENGTH bytes in size. Here, it is 499 bytes.
+globalvar strBasePadding = "mjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkflnmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjnlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmnjkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjnkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdnsfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjslnmkfljmfqsdkqsdfmjklqsdfmklsdfnkaqsdfqsd\nazfer"
+
+#These strings will be generated automatically.
+globalvar paddingChar = "*"
+globalvar strAdditionalPaddings = [""]
+
+#Battletags do not accept any symbols.
+globalvar dictionary = [
+    "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
+    "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
+]
+
+globalvar fullwidthLetters = [
+    w"A", w"B", w"C", w"D", w"E", w"F", w"G", w"H", w"I", w"J", w"K", w"L", w"M", w"N", w"O", w"P", w"Q", w"R", w"S", w"T", w"U", w"V", w"W", w"X", w"Y", w"Z",
+    w"a", w"b", w"c", w"d", w"e", w"f", w"g", w"h", w"i", w"j", w"k", w"l", w"m", w"n", w"o", w"p", w"q", w"r", w"s", w"t", w"u", w"v", w"w", w"x", w"y", w"z",
+    w"0", w"1", w"2", w"3", w"4", w"5", w"6", w"7", w"8", w"9",
+]
+
+globalvar i
+
+rule "Generate the padding strings":
+    for i in range(STR_MAX_LENGTH-1):
+        #Insert at the beginning of the array
+        strAdditionalPaddings = "{}{}".format(strAdditionalPaddings[0], paddingChar).concat(strAdditionalPaddings)
+
+#These are now player-specific variables as we extract each player's battletag.
+playervar currentByte = 0
+playervar i
+playervar strToExtract = "{}".format(eventPlayer)
+playervar strExtracted = ""
+playervar bytesExtracted = []
+playervar strPadding
+playervar strToExtractPadded
+
+#Whether the player's name was extracted successfully, and we could convert it to full width.
+playervar couldNameBeExtracted
+#The player's fullwidth battletag.
+playervar fullwidthBattletag = ""
+
+
+rule "Extract the battletag":
+    @Event eachPlayer
+
+    #Display the battletag extracted so far.
+    print("battletag extracted for {}: {}".format(eventPlayer, eventPlayer.strExtracted))
+
+    #Extract the currentByte-th byte of the string.
+    for eventPlayer.currentByte in range(STR_MAX_LENGTH):
+
+        #Generate the padding: combine the base padding, the additional padding for finding the currentByte-th byte, and the string found so far.
+        eventPlayer.strPadding = "{}{}{}".format(strBasePadding, strAdditionalPaddings[eventPlayer.currentByte], eventPlayer.strExtracted)
+
+        #Generate the padding + string to extract, to compare to.
+        eventPlayer.strToExtractPadded = "{}{}{}".format(strBasePadding, strAdditionalPaddings[eventPlayer.currentByte], eventPlayer.strToExtract)
+
+        for eventPlayer.i in range(len(dictionary)):
+            #Test the i-th byte of the dictionary.
+            if "{}{}".format(eventPlayer.strPadding, dictionary[eventPlayer.i]) == eventPlayer.strToExtractPadded:
+                #The i-th byte is dictionary[i], append to the "extracted so far" variables
+                eventPlayer.strExtracted = "{}{}".format(eventPlayer.strExtracted, dictionary[eventPlayer.i])
+                eventPlayer.bytesExtracted.append(eventPlayer.i)
+
+                #We are using a goto here to not break out of the outer loop.
+                goto byte_found
+            wait()
+        
+        #If we reached this, then we tested all bytes of the dictionary and none of them matched (else we would've gone to the byte_found label).
+        #Therefore, break out of the current loop as it is useless to test any more bytes.
+        break
+        byte_found:
+
+
+    #We finished extracting; abort if the extraction was not successful.
+    if eventPlayer.strExtracted != eventPlayer.strToExtract:
+        eventPlayer.couldNameBeExtracted = false
+        print("battletag of {} could not be extracted".format(eventPlayer))
+        return
+
+    eventPlayer.couldNameBeExtracted = true
+
+    #Generate the player's fullwidth battletag
+    for eventPlayer.i in range(len(eventPlayer.bytesExtracted)):
+        eventPlayer.fullwidthBattletag = "{}{}".format(eventPlayer.fullwidthBattletag, fullwidthLetters[eventPlayer.bytesExtracted[eventPlayer.i]])
+
+    print("fullwidth battletag of {}: {}".format(eventPlayer, eventPlayer.fullwidthBattletag))
+```
