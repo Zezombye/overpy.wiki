@@ -65,4 +65,90 @@ To check if we reached the end of string, we compare the string found so far wit
 
 If this were false, then we are missing a character in our dictionary.
 
+## Practical code
+
+The byte limit is currently 511 bytes.
+
+```python
+#The maximum length of the string to extract. 
+#!define STR_MAX_LENGTH 6
+
+#The base string for padding. It could be generated automatically but this saves time.
+#Should be 511 - STR_MAX_LENGTH - 1 bytes in size. Here, it is 505.
+globalvar strBasePadding = p"mjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkflnmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjnlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmnjkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjnkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdnsfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjslnmkfljmfqsdkqsdfmjklqsdfmklsdfmkljfdsqjknlqsdffdnqze"
+
+#These strings can also be generated automatically.
+#You need additional padding up to STR_MAX_LENGTH-2.
+#The lengths are in reverse because the further you go, the less padding you need.
+globalvar strAdditionalPaddings = [
+    p"*****",
+    p"****",
+    p"***",
+    p"**",
+    p"*",
+    p"",
+]
+
+#The dictionary. It must contain every character we are expecting to encounter in the string to extract.
+globalvar dictionary = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+
+#The current byte of the string we are extracting.
+globalvar currentByte = 0
+
+#For loop index.
+globalvar i
+
+#The string we want to extract.
+globalvar strToExtract = "OVERPY"
+
+#The string extracted so far.
+globalvar strExtracted = ""
+
+#The bytes extracted so far (as a number) This is what will actually be useful.
+globalvar bytesExtracted = []
+
+#The string that will serve as padding for finding the n-th byte.
+globalvar strPadding
+
+#The string that contains the padding + string to extract.
+globalvar strToExtractPadded
+
+rule "Extract the string":
+
+    #Display the string extracted so far.
+    print("String extracted: {}".format(strExtracted))
+
+    #Extract the currentByte-th byte of the string.
+    for currentByte in range(STR_MAX_LENGTH):
+
+        #Generate the padding: combine the base padding, the additional padding for finding the currentByte-th byte, and the string found so far.
+        strPadding = "{}{}{}".format(strBasePadding, strAdditionalPaddings[currentByte], strExtracted)
+
+        #Generate the padding + string to extract, to compare to.
+        strToExtractPadded = "{}{}{}".format(strBasePadding, strAdditionalPaddings[currentByte], strToExtract)
+
+        for i in range(len(dictionary)):
+            #Test the i-th byte of the dictionary.
+            if "{}{}".format(strPadding, dictionary[i]) == strToExtractPadded:
+                #The i-th byte is dictionary[i], append to the "extracted so far" variables
+                strExtracted = "{}{}".format(strExtracted, dictionary[i])
+                bytesExtracted.append(i)
+
+                #We are using a goto here to not break of the outer loop.
+                goto byte_found
+            wait()
+        
+        #If we reached this, then we tested all bytes of the dictionary and none of them matched (else we would've gone to the byte_found label).
+        #Therefore, break out of the current loop as it is useless to test any more bytes.
+        break
+        byte_found:
+
+
+    #We finished extracting; test if the extraction was successful.
+    if strExtracted == strToExtract:
+        print("Extraction was successful!")
+    else:
+        print("Extraction was not successful :(")
+```
+
 ## Example code: Extracting a username
