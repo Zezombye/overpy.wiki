@@ -75,18 +75,18 @@ The byte limit is currently 511 bytes.
 
 #The base string for padding. It could be generated automatically but this saves time.
 #Should be 511 - STR_MAX_LENGTH - 1 bytes in size. Here, it is 505.
-globalvar strBasePadding = p"mjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkflnmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjnlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmnjkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjnkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdnsfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjslnmkfljmfqsdkqsdfmjklqsdfmklsdfmkljfdsqjknlqsdffdnqze"
+globalvar strBasePadding = "mjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkflnmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjnlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmnjkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjnkdqfslqfdmjskjsldmkfljmfqsdksfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjsldmkfljmfqsdnsfdkjmlkjlmkmjlksqmjsfdmljkfqdsmjlkdqfslqfdmjskjslnmkfljmfqsdkqsdfmjklqsdfmklsdfmkljfdsqjknlqsdffdnqze"
 
 #These strings can also be generated automatically.
 #You need additional padding up to STR_MAX_LENGTH-2.
 #The lengths are in reverse because the further you go, the less padding you need.
 globalvar strAdditionalPaddings = [
-    p"*****",
-    p"****",
-    p"***",
-    p"**",
-    p"*",
-    p"",
+    "*****",
+    "****",
+    "***",
+    "**",
+    "*",
+    "",
 ]
 
 #The dictionary. It must contain every character we are expecting to encounter in the string to extract.
