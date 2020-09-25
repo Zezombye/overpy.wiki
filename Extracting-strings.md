@@ -155,6 +155,8 @@ rule "Extract the string":
 
 Battletags (well, without the #1234 part as we cannot get it in the workshop) are of a length of maximum 12 characters. However, this does not mean 12 bytes, as players can have characters over 1 byte (strings are encoded in UTF-8, so any character not in the ascii table will be at least 2 bytes). This example only focuses on alphanumeric characters that are 1 byte, meaning it will not be able to extract any battletag having accented characters, CJK characters, etc.
 
+![](https://i.imgur.com/NU7X94a.png)
+
 ```python
 
 #The maximum length of a battletag is 12 bytes.
