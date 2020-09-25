@@ -134,7 +134,7 @@ rule "Extract the string":
                 strExtracted = "{}{}".format(strExtracted, dictionary[i])
                 bytesExtracted.append(i)
 
-                #We are using a goto here to not break of the outer loop.
+                #We are using a goto here to not break out of the outer loop.
                 goto byte_found
             wait()
         
