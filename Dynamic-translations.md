@@ -28,14 +28,34 @@ print(["english string", "german string", "french string"][max(false, practiceRa
 
 And, to keep it a dictionary, we can make it a JS macro:
 
-```python
-#!define i18nstr(translations) __script__(i18nstr.js)
-```
 
 ```js
 const availableLanguages = ["en-US", "de-DE", "fr-FR"]
 
 //check if all languages are here
-for (lang of availableLanguages)
+for (var lang of availableLanguages) {
+    if (!translations[lang]) {
+        throw new Error("Missing language '"+lang+"'");
+    }
+}
+
+//check if we put a language that isn't available
+for (var key in translations) {
+    if (!availableLanguages.includes(key)) {
+        throw new Error("Language '"+key+"' is invalid");
+    }
+}
+
+JSON.stringify(availableLanguages.map(x => translations[x]))+'[max(false, practiceRangeTranslations.index("{0}".format(Map.PRACTICE_RANGE)))]';
+```
+
+```python
+#!define i18nstr(translations) __script__(i18nstr.js)
+
+print(i18nstr({
+    "en-US": "English string",
+    "fr-FR": "French string",
+    "de-DE": "German string",
+}))
 ```
 //todo
