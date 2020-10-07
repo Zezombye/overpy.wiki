@@ -97,12 +97,12 @@ For ease of use by translators, putting the strings in an enum will make the pro
 enum String:
     SCORE = i18nstr({
         "en-US": "Score: {}".format(score),
-        "fr-FR": "Score: {}.format(score)",
+        "fr-FR": "Score: {}".format(score),
         "zh-CN": "分数：{}".format(score),
     }),
     WAVE = i18nstr({
         "en-US": "Wave {}".format(currentWave),
-        "fr-FR": "Vague {}.format(currentWave)",
+        "fr-FR": "Vague {}".format(currentWave),
         "zh-CN": "第{}波".format(currentWave),
     }),
 
