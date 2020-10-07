@@ -252,6 +252,6 @@ rule "Extract the battletag":
     print("fullwidth battletag of {}: {}".format(eventPlayer, eventPlayer.fullwidthBattletag))
 ```
 
-It would be possible to extract characters of more than 2 bytes, however this would require a change in the extraction loop and an understanding of UTF-8 encoding.
+It would be possible to extract characters of more than 1 byte, however this would require a change in the extraction loop and an understanding of UTF-8 encoding.
 
 For example, the characters `é` and `à` are respectively encoded as `c3 a9` and `c3 a0`. Meanwhile, the characters `¤` and `²` are encoded as `c2 a4` and `c2 b2`. This means that if the extractor matches `é`, it matched a `c3` byte and the character could be `é` or `à` (or maybe another unicode character which is not in the dictionary). The extractor must not append anything to the extracted string, but this time redo the test with a padding of length `511-2` on both sides (instead of `511-1`). This is left as an exercise to the reader.
