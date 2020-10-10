@@ -33,6 +33,8 @@ Some constants to keep in mind:
 
 ## Saving elements
 
+This article will focus on element saving techniques that do not improve the performance (and may actually lower it). For example, replacing `5+3` by `8` saves elements, but it also improves the performance; therefore, it will not be talked in this article.
+
 ### Numbers
 
 Numbers take up two elements; and that adds up fast. There are ways however to replace some numbers to cost instead 1 element.
@@ -117,4 +119,27 @@ A vector takes up 7 elements (as it contains 3 numbers), which is pretty high.
 We can either:
 
 - Cache the vector in a variable; the caching takes up 2 elements, which makes this useful as soon as the vector is used twice.
-- Use a built-in constant: `null` can be used for `vect(0,0,0)`, only in some functions (mostly actions). You can also use `Up`, `Down`, etc which are built-in replacements 
+- Caching in an array can also be done, if the vector is used at least 3 times.
+- Use a built-in constant: `null` can be used for `vect(0,0,0)`, only in some functions (mostly actions). You can also use `Up`, `Down`, etc which are built-in replacements. OverPy does this automatically.
+
+### Strings
+
+As with vectors, it is possible to cache a string in a variable, if the same string is used at least twice.
+
+Due to the fact that strings take up the same space no matter if the string literal contains 0 or 128 characters, it can be used for compression of raw data. See [Extracting Strings](https://github.com/Zezombye/overpy/wiki/Extracting-strings).
+
+### Ternary operator
+
+It is possible, in some cases, to replace `A if B else C` with an `and` operator. For example:
+
+`B if A else null`
+
+In this specific case, it can be replaced by:
+
+`A and B`
+
+If `A` is falsy, then it will return the value of `A` (note that A may be `[]`, `vect(0,0,0)` or `false`, which is different than `null`. In visibility fields, though, it does not matter). Else, it will return the value of B.
+
+It would be possible to use `[i for i in B if A]`, which takes the same number of elements. However, it has a worse performance, as it does the calculation for each element of B (if B is an array), and has potential side effects for the value of B.
+
+Sadly, you cannot apply this optimization for visibility fields, as they forbid you from putting an `and` operator.
