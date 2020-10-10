@@ -6,7 +6,6 @@
 - One function takes up one element.
 - One literal takes up one element.
   - Localized strings take instead 2 elements.
-- One rule condition takes up at least one element (TODO: how many exactly?)
 - Each top-level argument of an action or a rule condition takes up one less element than it would otherwise.
 - Disabling rules, actions, or conditions do not change the element count.
 - Custom game settings, comments, rule parameters and variables do not take up elements.
