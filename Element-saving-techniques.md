@@ -78,21 +78,11 @@ Fortunately, there is one function that returns 1 in most gamemodes: `getMatchRo
 
 Match Time can store any number from 0 to 3599, with decimals. You will have to `pauseMatchTime()` and `setMatchTime(123)`, making this optimization worth it once your number is repeated more than 3 times (and of course, if you do not care about the actual value of the match time).
 
-### `getAllPlayers()`
+### getAllPlayers()
 
 `getAllPlayers()` is used so frequently that OverPy even has a built-in macro for it. Yet it takes 3 elements, as it is `All Players(Team(All))`.
 
-**Replacing by `getPlayers(getControlScoringTeam())`**
-
-> The team that is currently accumulating score percentage in control mode. Results in all if neither team is accumulating score.
-
-This effectively means that, if your gamemode is not playable in Control, you can apply this replacement using the corresponding preprocessing directive.
-
-This saves one element per replacement, and is the only function by which you can replace the `Team(All)` part.
-
-**Storing the value in a variable**
-
-Another way to save an element if you cannot use `getControlScoringTeam()` is to use a variable that is constantly updated:
+The only way to save an element is to use a variable that is constantly updated:
 
 ```
 #!define getAllPlayers() allPlayers
@@ -110,6 +100,10 @@ rule "update when someone leaves":
 The "leaving" rule can be omitted, if and only if you are not doing operations on the array, such as `len()`, iterations, mappings, etc. This saves an additional 4 elements but is very risky.
 
 This method takes 8 replacements to be effective. It can also be used for `getPlayers(Team.1)` or `getPlayers(Team.2)`.
+
+### Team.1
+
+It is possible, if your gamemode is not playable in Control, to replace `Team.1` by `getControlScoringTeam()`, which will resolve to `Team.1` in all gamemodes other than Control. This saves one element; you can apply this replacement using the corresponding preprocessing directive.
 
 ### Vectors
 
