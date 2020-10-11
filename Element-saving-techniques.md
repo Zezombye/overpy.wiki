@@ -3,7 +3,7 @@
 - One rule takes up one element.
 - One action takes up one element.
 - One rule condition takes up one element.
-- One function takes up one element.
+- One value takes up one element.
 - One literal takes up one element.
   - Localized strings take instead 2 elements.
 - Each top-level argument of an action or a rule condition takes up one less element than it would otherwise.
