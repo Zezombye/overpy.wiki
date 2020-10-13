@@ -4,6 +4,7 @@
 - One action takes up one element.
 - One rule condition takes up one element.
 - One value takes up one element.
+  - The `Array()` value takes instead 2 elements.
 - One literal takes up one element.
   - Localized strings take instead 2 elements.
 - Each top-level argument of an action or a rule condition takes up one less element than it would otherwise.
