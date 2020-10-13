@@ -126,7 +126,7 @@ This is however not recommended and can lead to very confusing code; you should 
 These statements are compiled to `Skip` or `Skip If` instructions.
 
 OverPy guarantees a fixed amount of instructions:
-- Each logical line counts for one instruction.
+- Each logical line counts for one instruction, except for the `switch` statement which counts for 2 instructions.
 - Each unindent counts for one instruction.
 
 This is true regardless of optimizations.
