@@ -1,6 +1,6 @@
 Compiler options begin with the `#!` operator, not indented.
 
-# #!include
+## #!include
 
 Inserts the text of the specified file. The file path can be relative; if so, it is relative to the main file. For example:
 
@@ -9,7 +9,7 @@ Inserts the text of the specified file. The file path can be relative; if so, it
 #!include "../main.opy"
 ```
 
-# #!mainFile
+## #!mainFile
 
 Specifies an .opy file as the main file (implying the current file is a module). This directive MUST be placed at the very beginning of the file. For example:
 
@@ -17,7 +17,7 @@ Specifies an .opy file as the main file (implying the current file is a module).
 #!mainFile "../main.opy"
 ```
 
-# #!obfuscate
+## #!obfuscate
 
 Obfuscates the resulting code. This directive assumes all your code is in the overpy file, meaning you should not combine the generated code with code that is only in the workshop GUI.
 
@@ -34,10 +34,24 @@ The following obfuscation methods are applied:
 
 To save elements, it is possible to specify methods to disable, by prefixing them with `no`. For example, `#!obfuscate noRuleFilling noConstantObfuscation` will disable rule filling and constant obfuscation, which is useful if the obfuscation adds too much elements.
 
-# #!suppressWarnings
+## #!suppressWarnings
 
 Suppresses the specified warnings globally across the program. Warnings must be separated by a space. Example:
 
 ```hs
 #!suppressWarnings w_type_check w_unsuitable_event
 ```
+
+## Replacements
+
+Several compiler options are available to automatically replace some constants, in order to save elements:
+
+```
+#!replaceTeam1ByControlScoringTeam
+#!replace0ByCapturePercentage
+#!replace0ByPayloadProgressPercentage
+#!replace0ByIsMatchComplete
+#!replace1ByMatchRound
+```
+
+These replacements should only be used if the requirements for the replacement are met. They are detailed in the intellisense description of each compiler option.
