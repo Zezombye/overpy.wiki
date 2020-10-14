@@ -9,7 +9,7 @@ Normal macros are declared with the `#!define` directive:
 #!define TEAM_ZOMBIES 2
 ```
 
-This is primarly useful for declaring enums or constants.
+This is primarly useful for declaring constants.
 
 # Function macros
 
