@@ -1,4 +1,4 @@
-OverPy
+OverPy:
 
 - [Overview](https://github.com/Zezombye/overpy/wiki)
 - [General Usage](https://github.com/Zezombye/overpy/wiki/General-usage)
@@ -12,7 +12,7 @@ OverPy
 - [Preprocessing](https://github.com/Zezombye/overpy/wiki/Preprocessing)
 - [Advanced Constructs](https://github.com/Zezombye/overpy/wiki/Advanced-constructs)
 
-Various stuff
+Various stuff:
 
 - [Element saving techniques](https://github.com/Zezombye/overpy/wiki/Element-saving-techniques)
 - [Dynamic translations](https://github.com/Zezombye/overpy/wiki/Dynamic-translations)
