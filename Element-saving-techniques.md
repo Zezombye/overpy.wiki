@@ -87,7 +87,6 @@ Match Time can store any number from 0 to 3599, with decimals. You will have to 
 The only way to save an element is to use a variable that is constantly updated:
 
 ```
-#!define getAllPlayers() allPlayers
 globalvar allPlayers
 
 rule "update when someone joins":
@@ -97,6 +96,8 @@ rule "update when someone joins":
 rule "update when someone leaves":
     @Event playerLeft
     allPlayers = getAllPlayers()
+
+#!define getAllPlayers() allPlayers
 ```
 
 The "leaving" rule can be omitted, if and only if you are not doing operations on the array, such as `len()`, iterations, mappings, etc. This saves an additional 4 elements but is very risky.
