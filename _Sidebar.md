@@ -1,4 +1,4 @@
-OverPy tutorial (read here first)
+OverPy
 
 - [Overview](https://github.com/Zezombye/overpy/wiki)
 - [General Usage](https://github.com/Zezombye/overpy/wiki/General-usage)
@@ -11,3 +11,9 @@ OverPy tutorial (read here first)
 - [Custom game settings](https://github.com/Zezombye/overpy/wiki/Custom-game-settings)
 - [Preprocessing](https://github.com/Zezombye/overpy/wiki/Preprocessing)
 - [Advanced Constructs](https://github.com/Zezombye/overpy/wiki/Advanced-constructs)
+
+Various stuff
+
+- [Element saving techniques](https://github.com/Zezombye/overpy/wiki/Element-saving-techniques)
+- [Dynamic translations](https://github.com/Zezombye/overpy/wiki/Dynamic-translations)
+- [String extraction](https://github.com/Zezombye/overpy/wiki/Extracting-strings)
