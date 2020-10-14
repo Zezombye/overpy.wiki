@@ -46,7 +46,7 @@ Suppresses the specified warnings globally across the program. Warnings must be 
 
 Several compiler options are available to automatically replace some constants, in order to save elements:
 
-```
+```hs
 #!replaceTeam1ByControlScoringTeam
 #!replace0ByCapturePercentage
 #!replace0ByPayloadProgressPercentage
