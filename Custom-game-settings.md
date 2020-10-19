@@ -27,4 +27,10 @@ settings {
 }
 ```
 
-However, until [#149](https://github.com/Zezombye/overpy/issues/149) is implemented, it is advised to create the settings in the Overwatch UI, then to decompile them, due to the lack of autocompletion.
+You can also declare settings in a JSON file:
+
+```js
+settings "settings.opy.json"
+```
+
+This will allow for autocompletion using the JSON schema.
