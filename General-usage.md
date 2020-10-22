@@ -3,7 +3,7 @@
 - Download VS Code: https://code.visualstudio.com/download
 - Install the extension: <br>![owo](https://i.imgur.com/Nc4c2Aw.png)
 
-**Warning**: the current 5.6 version is for PTR (1.54) only. If you wish to compile for Live (1.53), you must then click the "settings" icon, then select "install another version", then select the latest 5.5.x version.
+**Warning**: the current 6.6 version is for PTR (1.54) only. If you wish to compile for Live (1.53), you must then click the "settings" icon, then select "install another version", then select the latest 6.5.x version.
 
 # Decompiling your code
 
