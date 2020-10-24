@@ -256,9 +256,42 @@ It would be possible to extract characters of more than 1 byte, however this wou
 
 For example, the characters `é` and `à` are respectively encoded as `c3 a9` and `c3 a0`. Meanwhile, the characters `¤` and `²` are encoded as `c2 a4` and `c2 b2`. This means that if the extractor matches `é`, it matched a `c3` byte and the character could be `é` or `à` (or maybe another unicode character which is not in the dictionary). The extractor must not append anything to the extracted string, but this time redo the test with a padding of length `511-2` on both sides (instead of `511-1`). This is left as an exercise to the reader.
 
-## PTR stuff
+# PTR stuff
 
-Thanks to the introduction of `substring`, several improvements can be made. We can now store the whole dictionary in a string (so the best size for the dictionary goes from 10 to at least 128, most of the time 256, 384 or 512; bases up to 1000 can be done easily as that is the limit of a one-dimensional array).
+Thanks to the introduction of the PTR string functions (`substring`, `strLen` and `strContains`), several improvements can be made.
+
+## Binary search (untested)
+
+For decompiling raw data, the same method of using a dictionary must be used. However, we can now store the whole dictionary in a string (so the best size for the dictionary goes from 10 to at least 128, most of the time 256, 384 or 512).
+
+Moreover, the decompression speed increases tremendously thanks to `strContains`, which allows the use of a [binary search](https://www.khanacademy.org/computing/computer-science/algorithms/binary-search/a/binary-search).
+
+Let us first determine the size of the dictionary that can be stored in a string. The string byte limit is 511, this means:
+
+- 126 1-byte characters (all characters below 0x80, except `\0`)
+- (511-126)/2 = 192 2-bytes characters (and a remaining 0.5 we cannot use :( )
+
+This makes for a dictionary of base 318, which is pretty good. The size may vary, as the "<" and ">" characters may be actually 2 bytes, and it may be possible to use invalid unicode characters above 0xF4. You can of course go beyond that base, but you'll then have to store your dictionary in multiple strings, making your decompressor a bit more complex.
+
+Once you have the whole dictionary in a string, you simply do a binary search with an algorithm like this (untested):
+
+```python
+dict = "\u0001\u0002...ABCDEF...{|}~...àç²¤"
+charToFind = substring(data, 0, 1)
+start = 0
+end = 318
+
+while True:
+    if strContains(substring(dict, start, floor((start+end)/2)), charToFind):
+        end = floor((start+end)/2)
+    else:
+        start = floor((start+end)/2)
+    if end-start == 1:
+        break #found the index, which is start
+```
+
+## String compression (PTR)
+
 
 String compression can now be done without a dictionary, as you don't need to know all characters. Let's say I want to store the strings `["Some", "Random", "Strings"]`. This allows for 3 methods of compression:
 
