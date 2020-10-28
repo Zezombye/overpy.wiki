@@ -67,7 +67,7 @@ There are two ways of handling formatters. The first is to duplicate the code:
 ```python
 print(i18nstr({
     "en-US": "Wave {}".format(currentWave),
-    "fr-FR": "Vague {}.format(currentWave)",
+    "fr-FR": "Vague {}".format(currentWave),
     "zh-CN": "第{}波".format(currentWave),
 }))
 ```
