@@ -179,8 +179,8 @@ Workshop function | OverPy representation
 
 Workshop function | OverPy representation
 ----------------- | ---------------
-<code>Workshop Setting Integer(<i>category</i>, <i>name</i>, <i>default</i>, <i>min</i>, <i>max</i>, <i>sortOrder</i>)</code> | <code>createWorkshopSetting(int<<i>min</i>:<i>max</i>>, <i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code>
-<code>Workshop Setting Real(<i>category</i>, <i>name</i>, <i>default</i>, <i>min</i>, <i>max</i>, <i>sortOrder</i>)</code> | <code>createWorkshopSetting(float<<i>min</i>:<i>max</i>>, <i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code>
+<code>Workshop Setting Integer(<i>category</i>, <i>name</i>, <i>default</i>, <i>min</i>, <i>max</i>, <i>sortOrder</i>)</code> | <code>createWorkshopSetting(int[<i>min</i>:<i>max</i>], <i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code>
+<code>Workshop Setting Real(<i>category</i>, <i>name</i>, <i>default</i>, <i>min</i>, <i>max</i>, <i>sortOrder</i>)</code> | <code>createWorkshopSetting(float[<i>min</i>:<i>max</i>], <i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code>
 <code>Workshop Setting Toggle(<i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code> | <code>createWorkshopSetting(bool, <i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code>
 <code>Workshop Setting Combo(<i>category</i>, <i>name</i>, Array(<i>opt1</i>, <i>opt2</i>), <i>default</i>, <i>sortOrder</i>)</code> | <code>createWorkshopSetting(enum[<i>opt1</i>, <i>opt2</i>], <i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code>
 <code>Workshop Setting Hero(<i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code> | <code>createWorkshopSetting(Hero, <i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code>
