@@ -167,13 +167,23 @@ Workshop function | OverPy representation
 <code>Call Subroutine(<i>subroutine</i>)</code> | <code><i>subroutine</i>()</code>
 <code>Start Rule(<i>subroutine</i>, <i>behavior</i>)</code> | <code>async(<i>subroutine</i>, <i>behavior</i>)</code>
 
+## Strings
+
+Workshop function | OverPy representation
+----------------- | ---------------
+<code>Custom String("{0}abc{1}", <i>arg1</i>, <i>arg2</i>)</code> | <code>"{0}abc{1}".format(<i>arg1</i>, <i>arg2</i>)</code>
+<code>String("{0}abc{1}", <i>arg1</i>, <i>arg2</i>)</code> | <code>l"{0}abc{1}".format(<i>arg1</i>, <i>arg2</i>)</code>
+<code>String Slice(<i>str</i>, <i>start</i>, <i>length</i>)</code> | <code><i>str</i>.substring(<i>start</i>, <i>length</i>)</code>
+
 ## Workshop Settings
 
 Workshop function | OverPy representation
 ----------------- | ---------------
-<code>Workshop Setting Integer(<i>category</i>, <i>name</i>, <i>default</i>, <i>min</i>, <i>max</i>)</code> | <code>createWorkshopSetting(int<<i>min</i>:<i>max</i>>, <i>category</i>, <i>name</i>, <i>default</i>)</code>
-<code>Workshop Setting Real(<i>category</i>, <i>name</i>, <i>default</i>, <i>min</i>, <i>max</i>)</code> | <code>createWorkshopSetting(float<<i>min</i>:<i>max</i>>, <i>category</i>, <i>name</i>, <i>default</i>)</code>
-<code>Workshop Setting Toggle(<i>category</i>, <i>name</i>, <i>default</i>)</code> | <code>createWorkshopSetting(bool, <i>category</i>, <i>name</i>, <i>default</i>)</code>
+<code>Workshop Setting Integer(<i>category</i>, <i>name</i>, <i>default</i>, <i>min</i>, <i>max</i>, <i>sortOrder</i>)</code> | <code>createWorkshopSetting(int<<i>min</i>:<i>max</i>>, <i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code>
+<code>Workshop Setting Real(<i>category</i>, <i>name</i>, <i>default</i>, <i>min</i>, <i>max</i>, <i>sortOrder</i>)</code> | <code>createWorkshopSetting(float<<i>min</i>:<i>max</i>>, <i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code>
+<code>Workshop Setting Toggle(<i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code> | <code>createWorkshopSetting(bool, <i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code>
+<code>Workshop Setting Combo(<i>category</i>, <i>name</i>, Array(<i>opt1</i>, <i>opt2</i>), <i>default</i>, <i>sortOrder</i>)</code> | <code>createWorkshopSetting(enum[<i>opt1</i>, <i>opt2</i>], <i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code>
+<code>Workshop Setting Hero(<i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code> | <code>createWorkshopSetting(Hero, <i>category</i>, <i>name</i>, <i>default</i>, <i>sortOrder</i>)</code>
 
 Types such as `unsigned int` (0 to infinity), `signed int` (-infinity to 0), or `int` (-infinity to +infinity) can also be used (same for `float`).
 
