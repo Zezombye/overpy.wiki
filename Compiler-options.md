@@ -60,3 +60,5 @@ Several compiler options are available to automatically replace some constants, 
 ```
 
 These replacements should only be used if the requirements for the replacement are met. They are detailed in the intellisense description of each compiler option.
+
+Size optimizations must be enabled for these replacements to work (with `#!optimizeForSize`).
