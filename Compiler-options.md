@@ -42,6 +42,11 @@ Suppresses the specified warnings globally across the program. Warnings must be 
 #!suppressWarnings w_type_check w_unsuitable_event
 ```
 
+## Optimizations
+
+`#!disableOptimizations` - Disables all optimizations done by the compiler. Should be only used for debugging, if you suspect that OverPy has bugs in its optimizations.
+`#!optimizeForSize` - Prioritizes lowering the number of elements over optimizing the runtime. (see #238)
+
 ## Replacements
 
 Several compiler options are available to automatically replace some constants, in order to save elements:
