@@ -4,7 +4,7 @@
 - One action takes up one element.
 - One rule condition takes up one element.
 - One value takes up one element.
-  - The `__array__` and `evalOnce` values take instead 2 elements. 
+  - The `__array__`, `createWorkshopSetting` and `evalOnce` values take instead 2 elements. 
   - For every pair of hero literals in the parameters (nesting included) of an argument of an action or a rule condition, an additional element is taken.
 - One literal takes up one element.
   - Localized strings take instead 2 elements.
