@@ -11,6 +11,8 @@ Normal macros are declared with the `#!define` directive:
 
 This is primarly useful for declaring constants.
 
+The `#!defineMember` directive behaves exactly the same as `#!define`, except the VS Code extension will put the autocompletion in the dot trigger. This is primarly useful for vectors: if you have a vector that stores 3 distinct numbers, you can do `#!defineMember someVar x` to do `vector.someVar` instead of `vector.x`.
+
 # Function macros
 
 Function macros are declared with the `#!define` directive, but have parameters for the macro:
