@@ -77,7 +77,7 @@ Workshop function | OverPy representation
 <code>Is True For All(<i>array</i>, <i>condition</i>)</code> | <code>all([<i>condition</i> for <i>elem</i> in <i>array</i>])</code> <a href="#note-array-3"><sup>1</sup></a>
 <code>Is True For Any(<i>array</i>, <i>condition</i>)</code> | <code>any([<i>condition</i> for <i>elem</i> in <i>array</i>])</code> <a href="#note-array-3"><sup>1</sup></a>
 <code>Array Slice(<i>array</i>, <i>start</i>, <i>length</i>)</code> | <code><i>array</i>.slice(<i>start</i>, <i>length</i>)</code> <a href="#note-array-4" id="noteref-array-4"><sup>2</sup></a>
-<code>Array Contains(<i>array</i>, <i>value</i>)</code> | <code><i>array</i> in <i>value</i></code>
+<code>Array Contains(<i>array</i>, <i>value</i>)</code> | <code><i>value</i> in <i>array</i></code>
 <code>Value In Array(<i>array</i>, <i>index</i>)</code> | <code><i>array</i>[<i>index</i>]</code>
 <code>First Of(<i>array</i>)</code> | <code><i>array</i>[0]</code>
 <code>Last Of(<i>array</i>)</code> | <code><i>array</i>.last()</code>
