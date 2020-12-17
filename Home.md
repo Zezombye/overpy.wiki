@@ -16,4 +16,4 @@ Big thanks to arxenix who parsed the workshop documentation: https://github.com/
 
 As well as the Overtool team for allowing me to datamine translations from the game.
 
-Join the discord for feedback: https://discord.gg/4gBSV9s
+Join the discord for feedback: https://discord.gg/EEMjjFB
