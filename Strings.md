@@ -10,6 +10,8 @@ The escape sequences `\xHH` (byte escape) and `\uHHHH` (unicode escape) are also
 
 String entities, using the escape sequence `\&`, can also be used to not have to look up unicode characters: `"\&black_square;"` is the same as `"■"`.
 
+The escape sequences `\t`, `\r`, and `\z` map respectively to a tab, a carriage return, and a zero-width space (U+200B).
+
 # String modifiers
 
 String modifiers are placed just before the string, such as `w"fullwidth string"`. There are currently 4 string modifiers:
