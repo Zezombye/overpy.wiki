@@ -104,6 +104,8 @@ The "leaving" rule can be omitted, if and only if you are not doing operations o
 
 This method takes 8 replacements to be effective. It can also be used for `getPlayers(Team.1)` or `getPlayers(Team.2)`.
 
+For visibility, you can use `true` as behind the scenes visibility is just `player in \<array\>`.
+
 ### Team.1
 
 It is possible, if your gamemode is not playable in Control, to replace `Team.1` by `getControlScoringTeam()`, which will resolve to `Team.1` in all gamemodes other than Control. This saves one element; you can apply this replacement using the corresponding preprocessing directive.
