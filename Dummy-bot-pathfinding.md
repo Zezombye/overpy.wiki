@@ -35,6 +35,8 @@ Then, go to https://zezombye.github.io/overpy/modules/bots/pathfinding/generateC
 
 ![](https://i.imgur.com/zyklFPl.png)
 
+Make sure to stash somewhere the source nodes positions and connections (not the generated, compressed bakemap) in case a better method of generation is found or added with an update.
+
 # How it works
 
 A two-dimensional array is generated where the value of nodes[A][B] is the node to go to to reach B from A.
