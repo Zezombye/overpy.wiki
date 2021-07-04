@@ -43,7 +43,7 @@ A two-dimensional array is generated where the value of nodes[A][B] is the node 
 
 This array is generated using Dijkstra's algorithm. Because it takes several seconds to generate (which is not acceptable in a compilation), it is included separately and not as an OverPy module.
 
-The array is then compressed using string compression, to make it fit into the gamemode.
+The array is then compressed using string compression and run-length encoding, to make it fit into the gamemode.
 
 The pathfinding algorithm is therefore the following:
 
