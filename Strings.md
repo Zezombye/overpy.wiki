@@ -14,12 +14,13 @@ The escape sequences `\t`, `\r`, and `\z` map respectively to a tab, a carriage 
 
 # String modifiers
 
-String modifiers are placed just before the string, such as `w"fullwidth string"`. There are currently 4 string modifiers:
+String modifiers are placed just before the string, such as `w"fullwidth string"`. There are currently 5 string modifiers:
 
 - The `l` string modifier specifies a localized string (`String` function in the workshop). Localized strings are not recommended as they are limited to a specific subset of predefined strings. They are only included for legacy gamemodes.
 - The `w` string modifier makes the string fullwidth.
 - The `b` string modifier forces, when possible, the use of the "big letters" font (Blizzard Global font).
 - The `p` string modifier makes the string plaintext, to prevent any modification of this string (such as the modification done by obfuscation). Use this modifier if you are comparing the string to an object casted to string (such as `p"Zezombye" == "{0}".format(hostPlayer)`).
+- The `c` string modifier makes the string case-sensitive, using special latin characters that are not uppercased. It however shows diacritics above most letters, and only works with the latin alphabet.
 
 # Strings in workshop
 
