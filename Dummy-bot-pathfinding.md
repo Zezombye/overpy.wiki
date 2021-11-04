@@ -29,11 +29,11 @@ The variables that matter are Global.nodePositions and Global.nodeConnections.
 
 # Compiling to bakemap
 
-Use the [demo](https://zezombye.github.io/overpy/demo) (or the VS Code extension) to decompile the resulting inspector code.
+Go to https://zezombye.github.io/overpy/modules/bots/pathfinding/generateCompressedPathmap and paste the content of "Copy variables as workshop actions". Click on "Generate" to generate the bakemap.
 
-Then, go to https://zezombye.github.io/overpy/modules/bots/pathfinding/generateCompressedPathmap and paste the content of nodePositions and nodeConnections. Click on "Generate" to generate the bakemap.
+![](https://i.imgur.com/zws8myJ.png)
 
-![](https://i.imgur.com/zyklFPl.png)
+You can opt to generate directly to UI (bypassing the need for OverPy) and directly include your bakemap into the example gamemode to better understand how it works.
 
 Make sure to stash somewhere the source nodes positions and connections (not the generated, compressed bakemap) in case a better method of generation is found or added with an update.
 
@@ -53,4 +53,4 @@ The pathfinding algorithm is therefore the following:
   - Make the bot walk towards the target node.
   - Once the bot reached the target node, set the target node to nodes[target][destination].
 
-An example gamemode, which you can use to better understand the pathfinding and integrate into your existing gamemode, can be found here: https://github.com/Zezombye/overpy/blob/master/modules/bots/example_gamemode.opy
+An example gamemode, which you can use to better understand the pathfinding and integrate into your existing gamemode, can be found here: https://github.com/Zezombye/overpy/blob/master/modules/bots/example_gamemode.opy (QD5XA)
