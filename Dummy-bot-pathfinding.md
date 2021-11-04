@@ -4,7 +4,7 @@ To create a pathmap, compile the pathmap editor, or use the code FNT0S.
 
 For your first time, it is recommended to not use more than 10 nodes, to not spend too much time on a potential error.
 
-Place the nodes using left click ; you can delete the last node using right click. Up to 150 nodes are recommended (the more you place, the higher the server load will be). It is recommended to put nodes at corners and intersections.
+Place the nodes using left click ; you can delete the last node using right click. Up to 150 nodes are recommended (the more you place, the higher the server load will be), and up to 256 nodes are supported. It is recommended to put nodes at corners and intersections.
 
 ![](https://i.imgur.com/KZ3auQX.jpeg)
 
