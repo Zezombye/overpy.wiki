@@ -23,7 +23,7 @@ The bot is a Reinhardt (wider physical hitbox; anywhere he goes through should a
 
 To save your pathmap (which you should do periodically even if you have not finished), simply open the inspector and click on the "Copy variables for current target as workshop actions" button. If the inspector is empty, switch yourself to spectator and back.
 
-![](https://i.imgur.com/DTvSMll.png)
+![](https://i.imgur.com/7c7PMby.png)
 
 The variables that matter are Global.nodePositions and Global.nodeConnections.
 
