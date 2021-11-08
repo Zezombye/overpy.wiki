@@ -5,15 +5,18 @@
 
 # Decompiling your code
 
-Press Ctrl+Shift+P, then type "decompile". The "Decompile" command should pop up: ![owo](https://i.imgur.com/jzfo2Bj.png)
+First, copy the workshop code from Overwatch using the "copy" button:
+![uwu](https://i.imgur.com/PZH5MlX.png)
 
-You will then be able to paste your workshop code: <br>![owo](https://i.imgur.com/d8tDN2l.png)
+Then, on VS Code, press Ctrl+Shift+P, then type "decompile". The "Decompile" command should pop up: ![owo](https://i.imgur.com/jzfo2Bj.png)
 
-Once you click on "decompile", a save prompt will pop up; just select the location where you wish to create the file. ![owo](https://i.imgur.com/V7v33j3.png)
+This will decompile the contents of your clipboard, and store the result in your clipboard.
 
-If everything goes well, you will be able to start coding in OverPy: ![owo](https://i.imgur.com/QaPn8pF.png)
+Lastly, create an .opy file then open it in VS Code, and paste the clipboard contents.
 
-Decompiling then compiling a gamemode, without any changes, should yield the same effective gamemode.
+If everything goes well, you will be able to start coding in OverPy: ![owo](https://i.imgur.com/hSwlQYE.png)
+
+Decompiling then compiling a gamemode, without any changes, yields the same effective gamemode.
 
 # Compiling
 
