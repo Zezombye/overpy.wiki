@@ -1,3 +1,5 @@
+This page is not up to date.
+
 ## String compression
 
 Let's say I want to store the strings `["Some", "Random", "Strings"]`. This allows for 3 methods of compression:
