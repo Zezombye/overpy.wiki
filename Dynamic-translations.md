@@ -10,7 +10,7 @@ print({
 }["{}".format(Map.PRACTICE_RANGE)])
 ```
 
-It is important however that `"{}".format(Map.PRACTICE_RANGE)` be evaluated client-side. This means it must be in the action directly (cannot be stored into a variable), and the reevaluation must include strings. Else, it will instead take the language of the host when starting the game (unsure).
+It is important however that `"{}".format(Map.PRACTICE_RANGE)` be evaluated client-side. This means it must be in the action directly (cannot be stored into a variable), and the reevaluation must include strings. Else, it will instead take the language of whoever last modified the code.
 
 This dictionary compiles to:
 
