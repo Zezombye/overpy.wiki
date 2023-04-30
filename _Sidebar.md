@@ -17,4 +17,4 @@ Various stuff:
 - [Dummy bot pathfinding](https://github.com/Zezombye/overpy/wiki/Dummy-bot-pathfinding)
 - [Element saving techniques](https://github.com/Zezombye/overpy/wiki/Element-saving-techniques)
 - [Dynamic translations](https://github.com/Zezombye/overpy/wiki/Dynamic-translations)
-- [String extraction](https://github.com/Zezombye/overpy/wiki/Extracting-strings)
+- [String compression](https://github.com/Zezombye/overpy/wiki/String-compression)
