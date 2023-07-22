@@ -18,3 +18,6 @@ Various stuff:
 - [Element saving techniques](https://github.com/Zezombye/overpy/wiki/Element-saving-techniques)
 - [Dynamic translations](https://github.com/Zezombye/overpy/wiki/Dynamic-translations)
 - [String compression](https://github.com/Zezombye/overpy/wiki/String-compression)
+
+Development:
+- [Coming soon]
