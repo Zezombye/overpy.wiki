@@ -105,22 +105,21 @@ This guide is targeted at novices who have never touched OverPy, Node.js, or JSO
             "values": {
               "ability1Duration%": {
                 "values": "__percent__",
-                  "min": 10,
-                  "max": 500,
-                  "default": 100,
-                  "guid": "000000AB1DU"
-                },
-                "weaponsEnabled": {
-                  "values": {
-                    "all": {
-                      "guid": "000000ALLWEA"
-                    },
-                    "weapon1": {
-                      "guid": "000000WEP001"
-                    },
-                    "weapon1": {
-                      "guid": "000000WEP002"
-                    }
+                "min": 10,
+                "max": 500,
+                "default": 100,
+                "guid": "000000AB1DU"
+              },
+              "weaponsEnabled": {
+                "values": {
+                  "all": {
+                    "guid": "000000ALLWEA"
+                  },
+                  "weapon1": {
+                    "guid": "000000WEP001"
+                  },
+                  "weapon1": {
+                    "guid": "000000WEP002"
                   }
                 }
               }
@@ -128,7 +127,8 @@ This guide is targeted at novices who have never touched OverPy, Node.js, or JSO
           }
         }
       }
-      ```
+    }
+    ```
 
 1. Finally, in command line/terminal window you had opened at the beginning, run `DATATOOL_PATH="/path/to/DataTool.exe" OVERWATCH_PATH="/path/to/Overwatch-install-folder" node generate-the-other-languages-doc.js`.
 
