@@ -8,7 +8,11 @@ This guide is targeted at novices who have never touched OverPy, Node.js, or JSO
 
 1. Install Node.js if not already installed. Latest LTS or v18+ should do the trick.
 
-1. Open a command line/terminal window, navigate to the overpy folder, and run the following command (making sure you replace the value for `DATATOOL_PATH` and `OVERWATCH_PATH`): `DATATOOL_PATH="/path/to/DataTool.exe" OVERWATCH_PATH="/path/to/Overwatch-install-folder" node generate-the-other-languages-doc.js --regenerateStringsFile`.
+1. Open a command line/terminal window, navigate to the overpy folder (usually via `cd /path/to/overpy-folder`). Keep this open, as you'll use it a couple times throughout this guide
+
+1. Install overpy's Node.js dependencies by running the following command: `npm install`
+
+1. After NPM succeeds installing all modules, run the following command (making sure you replace the value for `DATATOOL_PATH` and `OVERWATCH_PATH`): `DATATOOL_PATH="/path/to/DataTool.exe" OVERWATCH_PATH="/path/to/Overwatch-install-folder" node generate-the-other-languages-doc.js --regenerateStringsFile`.
 
     -  ❗If running the script through WSL, make sure the DataTool path is using a Linux-like path (i.e. `/mnt/c/blablabla`), while the Overwatch path is using Windows-like path (i.e. `C:/blablabla`).
 
