@@ -12,27 +12,9 @@ This guide is targeted at novices who have never touched OverPy, Node.js, or JSO
 
 1. Install overpy's Node.js dependencies by running the following command: `npm install`
 
-1. After NPM succeeds installing all modules, run the following command (making sure you replace the value for `DATATOOL_PATH` and `OVERWATCH_PATH`): `DATATOOL_PATH="/path/to/DataTool.exe" OVERWATCH_PATH="/path/to/Overwatch-install-folder" node generate-the-other-languages-doc.js --regenerateStringsFile`.
-
-    -  ❗If running the script through WSL, make sure the DataTool path is using a Linux-like path (i.e. `/mnt/c/blablabla`), while the Overwatch path is using Windows-like path (i.e. `C:/blablabla`).
-
-    - This should (re)generate the `strings/strings.json` file with the newest translations from the game.
-
-1. Open `strings/strings.json` in your favorite text editor. Use a text finder tool (usually via `CTRL + F`) to search for the hero's name, its primary fire (left click), secondary fire (right click), ability 1 (Shift key), ability 2 (E key), and ultimate (Q key), and passive (if the hero has one).
-
-    - These have to be as they appear in game! For example, Lucio should be searched as "Lúcio", not "Lucio".
-
-    - You can use the Overwatch wiki to quickly copy these <https://antifandom.com/overwatch/wiki/Heroes#Hero_roster>.
-
-1. You should find one or more entries with the matched text in the `en-US` field: `"en-US": "(text you searched for)"`. That field should be contained inside some curly braces with the key `(some numbers and letters).(a few more numbers and letters)`: `"000000NHERO.07C": { "en-US": "(text you searched for)" }`.
-
-	- In case you find multiple... Uhhh, just pick one at random, I guess. As long as the text contains _only_ what you searched for, then it should be fine... (?.
-
-1. Copy the `(some numbers and letters)` to the **left** of the period. Keep those somewhere for a sec, as we'll need them later.
-
 1. Open `src/data/heroes.ts` in your favorite text editor. Scroll to the very bottom, and add an entry for the new hero right below the previous one (all lowercase).
 
-1. Add a `guid` field, and new subfields for `primaryFire`, `secondaryFire`, `ability1`, `ability2`, and `ultimate` with respective `guid` fields as well. You can leave these values empty. See example below.
+1. Add a `en-US` field with the exact name of the hero as shown in-game with the default english locale. Also add subfields for `primaryFire` (left click), `secondaryFire` (right click), `ability1` (Shift), `ability2` (E), `ability3` (F, if the hero has one), and `ultimate` (Q), also with their respective `en-US` field set to the name of the button in-game. See example below:
 
     ```js
     const heroKw = {
@@ -41,26 +23,30 @@ This guide is targeted at novices who have never touched OverPy, Node.js, or JSO
         // ...
       },
       "newHero": {
-        "guid": "000000HERON",
+        "en-US": "New Hero Name as it shows in-game",
         "primaryFire": {
-          "guid": "000000PRIMF"
+          "en-US": "Name of gun shot with Primary Fire"
         },
         "secondaryFire": {
-            "guid": "000000SCNDF"
+          "en-US": "Name of gun shot with Secondary Fire"
         },
         "ability1": {
-          "guid": "000000ABIL1"
+          "en-US": "Name of ability triggered with Shift on PC"
         },
         "ability2": {
-          "guid": "000000ABIL2"
+          "en-US": "Name of ability triggered with E on PC"
         },
         "ultimate": {
-          "guid": "000000ULTIM"
+          "en-US": "Name of ultimate ability"
         }
       }
     }
     //end-json
     ```
+
+    - These have to be as they appear in game, accentuation included! For example, Lucio should be searched as "Lúcio", not "Lucio".
+
+    - You can use the Overwatch wiki to quickly copy these <https://antifandom.com/overwatch/wiki/Heroes#Hero_roster>.
 
 1. Open Overwatch, create a custom lobby, open Settings → Heroes → (new hero), and keep this screen open.
 
@@ -88,7 +74,7 @@ This guide is targeted at novices who have never touched OverPy, Node.js, or JSO
 
     - If your new hero has a setting that doesn't really align with a setting another hero already has, let @netux or @CactusPuppy know, and we should be able to help :).
 
-    - Each setting you add should also have translations, which you must configure via the `guid`. At this point you should have an intuition on how to get those GUIDs from the translation keys in `strings/strings.json`.
+    - Each setting you add should also have translations. Just setting the `en-US` translation like we did before should work for now.
 
     - Below is an example of how this entry would look for a new hero with an "(Ability 1) Duration Scalar" and "Weapons Enabled" setting.
 
@@ -112,18 +98,18 @@ This guide is targeted at novices who have never touched OverPy, Node.js, or JSO
                 "min": 10,
                 "max": 500,
                 "default": 100,
-                "guid": "000000AB1DU"
+                "en-US": "(Name of Ability 1) Duration Scalar"
               },
               "weaponsEnabled": {
                 "values": {
                   "all": {
-                    "guid": "000000ALLWEA"
+                    "en-US": "All (or something like that)"
                   },
                   "weapon1": {
-                    "guid": "000000WEP001"
+                    "en-US": "Name of main weapon"
                   },
-                  "weapon1": {
-                    "guid": "000000WEP002"
+                  "weapon2": {
+                    "en-US": "Name of secondary weapon"
                   }
                 }
               }
@@ -134,6 +120,11 @@ This guide is targeted at novices who have never touched OverPy, Node.js, or JSO
     }
     ```
 
-1. Finally, in command line/terminal window you had opened at the beginning, run `DATATOOL_PATH="/path/to/DataTool.exe" OVERWATCH_PATH="/path/to/Overwatch-install-folder" node generate-the-other-languages-doc.js`.
+1. By now NPM should have finished installing all modules. Next and final step is to regenerate the `strings/strings.json` file and add the rest of the translations to all the stuff you added in `src/data/heroes.ts` and `src/data/customGameSettings.ts`.
 
-    - This should add the translations from `strings/strings.json` to all the stuff you added in `src/data/heroes.ts` and `src/data/customGameSettings.ts`.
+    To do so, run the following command (making sure you replace the value for `DATATOOL_PATH` and `OVERWATCH_PATH`): `DATATOOL_PATH="/path/to/DataTool.exe" OVERWATCH_PATH="/path/to/Overwatch-install-folder" node generate-the-other-languages-doc.js --regenerateStringsFile`.
+
+    -  ❗If running the script through WSL, make sure the DataTool path is using a Linux-like path (i.e. `/mnt/c/blablabla`), while the Overwatch path is using Windows-like path (i.e. `C:/blablabla`).
+
+    - This should (re)generate the `strings/strings.json` file with the newest translations from the game.
+      If not (or it made the file empty, then contact @netux or @CactusPuppy for further assistance)
