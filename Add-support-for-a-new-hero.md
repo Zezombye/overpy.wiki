@@ -127,4 +127,4 @@ This guide is targeted at novices who have never touched OverPy, Node.js, or JSO
     -  ❗If running the script through WSL, make sure the DataTool path is using a Linux-like path (i.e. `/mnt/c/blablabla`), while the Overwatch path is using Windows-like path (i.e. `C:/blablabla`).
 
     - This should (re)generate the `strings/strings.json` file with the newest translations from the game.
-      If not (or it made the file empty, then contact @netux or @CactusPuppy for further assistance)
+      If not (or it made the file empty, then contact @netux or @CactusPuppy for further assistance).
