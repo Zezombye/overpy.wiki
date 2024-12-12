@@ -1,6 +1,6 @@
 This guide is targeted at novices who have never touched OverPy, Node.js, or JSON data before.
 
-1. Download DataTool. Unzip it. Place its folder somewhere you remember.
+1. Download [DataTool](https://github.com/overtools/OWLib/releases). Unzip it. Place its folder somewhere you remember.
 
     - Recommended: `%USERPROFILE%\toolchain-release\DataTool.exe`, so you don't have to specify its location when running the script later.
 
