@@ -110,13 +110,3 @@ rule "Init":
     print(String.SCORE)
     print(String.WAVE)
 ```    
-
-## Cache problem?
-
-It has been reported to me that the workshop's cache may interfer with the translation. The workshop may decide (despite reevaluation being enabled for strings) that the string never changes (probably because the only dependency is the `practiceRangeTranslations` variable, and that variable never changes).
-
-A solution would be to introduce a false dependency on `getTotalTimeElapsed()`, by replacing `max(false` by `max(not getTotalTimeElapsed()`. We can assume that `getTotalTimeElapsed()` is not 0 (or it is but at the very beginning of the game and it doesn't matter).
-
-Or, replacing by `max(isInSuddenDeath()` would also work, provided your gamemode is not CTF. You could also replace it by `isMatchEnded()` if you assume this value to always be false while displaying your strings.
-
-This has yet to be tested.
